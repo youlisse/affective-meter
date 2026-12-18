@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Jetons partagés.
+   Direction « studio » (2026-12-11, skill unslop de Damir Sokolovsky) : un appareil de mesure. Gris neutres, aucune
+   couleur dans l'interface : elle est réservée aux données (valence : violet ↔ vert). Actif = un cran de surface plus
+   clair. Chiffres en chasse fixe. Sombre par défaut.
+   ========================================================================== */
+
+@font-face{font-family:"Helv";src:url(../fonts/helv-reg.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Helv";src:url(../fonts/helv-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Helv";src:url(../fonts/helv-ital.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+/* aller d'une page à l'autre : fondu natif du navigateur, rien à coder (ignoré là où il n'existe pas) */
+@view-transition{navigation:auto}
+.topnav{view-transition-name:nav}   /* la navigation reste en place pendant le fondu : seul le contenu change */
+
+:root{
+  color-scheme:dark;
+  --bg:#1f1e1d;           /* fond sombre : #1f1e1d, choix de l'auteur (l'ancien #141415 tirait sur le violet) */
+  --panel:#262523;        /* fenêtres flottantes (réglages, aide, info-bulle) */
+  --panel-2:#302f2d;      /* puits, champs, élément actif */
+  /* trois rôles de texte : principal, secondaire, discret */
+  --fg:#EDEDED;
+  --fg-2:#EDEDED;
+  --fg-3:#A1A1A6;
+  --dim:#A1A1A6;
+  --dimmer:#85858B;
+  --line:#454442;         /* filets marqués : contours de champs, formes d'onde */
+  --line-2:#343331;       /* filets fins : séparations */
+  --accent:#EDEDED;       /* blanc cassé : la couleur appartient aux données */
+  --slider:#baf53b;       /* remplissage des curseurs (les deux thèmes) */
+  --hl:#302f2d;
+  --hl-ink:#EDEDED;
+  --accent-ink:#EDEDED;
+  --on-fg:#1f1e1d;        /* texte posé sur un aplat --fg */
+  --ok:#4CC38A; --warn:#D9A441; --err:#E5484D;
+
+  --ff:"Helv","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;   /* les relevés : valeurs, temps, comptes */
+
+  /* motion — les durées sont des jetons, pas des valeurs libres. */
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-inout:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.45,.64,1);
+  --dur-1:120ms;   /* retour d'état : survol, pression   */
+  --dur-2:220ms;   /* apparition d'un élément d'UI        */
+  --dur-3:420ms;   /* changement de panneau, de valeur    */
+  --dur-4:720ms;   /* changement de scène (via le canvas) */
+
+  --r-1:4px; --r-2:6px; --r-3:10px;
+  --gap:12px;
+}
+
+/* clair : les mêmes rôles */
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#FAFAFA; --panel:#FFFFFF; --panel-2:#EBEBED;
+  --fg:#171717; --fg-2:#171717; --fg-3:#525252; --dim:#525252; --dimmer:#6E6E73;
+  --line:#CFCFD3; --line-2:#E4E4E7;
+  --accent:#171717; --hl:#EBEBED; --hl-ink:#171717; --accent-ink:#171717; --on-fg:#FFFFFF;
+  --ok:#16794A; --warn:#8F6200; --err:#C62A2F;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background-color:var(--bg);color:var(--fg);font-family:var(--ff);-webkit-font-smoothing:antialiased;
+     transition:background-color var(--dur-3) var(--ease-inout),color var(--dur-3) var(--ease-inout)}
+
+/* étiquettes : du gris et de la taille, pas de capitales espacées */
+.eyebrow{font-size:12px;font-weight:400;color:var(--dim)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* navigation entre les deux pages — la même en haut à gauche de chacune */
+.topnav{display:flex;align-items:baseline;gap:22px}
+.topnav a{position:relative;font-size:13px;color:var(--dim);text-decoration:none;padding:4px 0;transition:color var(--dur-1)}
+.topnav a:hover,.topnav a[aria-current="page"]{color:var(--fg)}
+.topnav .mark{font-size:20px;letter-spacing:-.01em;color:var(--fg);margin-right:8px}
+.topnav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;
+  background:var(--accent)}
+
+/* surligneur : fond --hl, texte encre */
+.hl{background:var(--hl);color:var(--hl-ink);padding:.12em .3em .06em;border-radius:3px;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* mouvement réduit : on coupe les transitions CSS ; les canvas lisent la même préférence */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.001ms !important}
+}
+
+/* curseurs : une barre rectangulaire 100:1 (fond gris, remplissage --slider, pas de poignée) dans une zone cliquable de 18 px de haut.
+   Chrome / Safari : la barre est la piste (100:1) ; la poignée a une largeur nulle et son ombre géante, rognée par le overflow DE LA PISTE
+   (pas de l'input : la zone cliquable resterait remplie), fait le remplissage. Firefox : ::-moz-range-progress, barre de 2 px.
+   Les marges négatives rendent à la page l'espace pris par la zone cliquable. */
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;margin:-6px 0;padding:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{width:100%;height:auto;aspect-ratio:100/1;background:color-mix(in srgb,var(--fg) 16%,transparent);overflow:hidden}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:0;height:3px;border:0;box-shadow:-100vmax 0 0 100vmax var(--slider)}
+input[type=range]::-moz-range-track{height:2px;background:color-mix(in srgb,var(--fg) 16%,transparent)}
+input[type=range]::-moz-range-progress{height:2px;background:var(--slider)}
+input[type=range]::-moz-range-thumb{width:0;height:2px;border:0;background:none}
+
+/* focus clavier visible, discret */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}

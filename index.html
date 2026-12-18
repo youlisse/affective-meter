@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html data-backend="browser" data-noaudio="ADD_DataBase" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Affective Meter</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/viewer.css">
+  <link rel="stylesheet" href="css/fx.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="bar">
+    <nav class="topnav" aria-label="Pages">
+      <a class="mark" href="./">Affective Meter</a>
+      <span class="testtag testnote" hidden title="The full model (six encoders, about 1.7 GB) runs in the Max patches and on a local server">Test version<i> · light model running in your browser</i></span>
+    </nav>
+    <div class="spacer"></div>
+    <button class="tog" id="btnAdd" aria-haspopup="true" aria-pressed="false" title="Embed your own sounds with the current model">Add sounds</button>
+    <button class="tog" id="btnSet" aria-pressed="false" aria-haspopup="true" title="Point size, listening radius and fades">Settings</button>
+    <button class="tog" id="btnFx" aria-pressed="false" aria-expanded="false" aria-haspopup="dialog" title="Reverb, delay, low-pass and high-pass on what you hear (not on the predictions)">Effects</button>
+    <button class="tog" id="btnListen" aria-pressed="false" title="Continuous listening under the cursor  L">Listen</button>
+    <button class="tog" id="btnAnchors" aria-pressed="true" title="Russell anchors in the V·A views  A">Anchors</button>
+    <button class="tog" id="btnTheme" title="Light / dark  T" aria-label="Toggle theme"><svg class="ic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle class="ring" cx="8" cy="8" r="7"/><circle class="sun" cx="8" cy="8" r="3.5"/><path class="moon" d="M7.78 3.61A4.4 4.4 0 1 0 12.28 9.43A3.7 3.7 0 0 1 7.78 3.61Z"/></svg></button>
+    <button class="tog" id="btnHelp" title="Shortcuts  ?" aria-label="Shortcuts">Help</button>
+  </header>
+
+  <div id="addPop" class="card pop" hidden role="dialog" aria-label="Add sounds">
+    <div class="cardhead"><h3>Add sounds</h3><button class="link" id="bankClear" hidden>Clear</button></div>
+    <div class="addbtns"><button class="tog solid" id="addFiles">Files…</button><button class="tog solid" id="addDir">Folder…</button></div>
+    <p>…or drop files or folders anywhere. Sounds are analysed <b>in your browser</b>: nothing is uploaded. The first time, the model is downloaded (about 230 MB). WAV, MP3, FLAC or OGG. Your sounds get <b>their own map</b>: they are not placed among AAD or EmoSoundscapes.</p>
+    <input type="file" id="fileIn" multiple accept=".wav,.mp3,.flac,.ogg,.oga,.opus,.aif,.aiff" hidden>
+    <input type="file" id="dirIn" webkitdirectory multiple hidden>
+  </div>
+
+
+  <main>
+    <section id="stage">
+      <canvas id="gl" aria-label="Point cloud of the sounds"></canvas>
+      <canvas id="fx" tabindex="0" aria-label="Interaction: drag to listen, click to select"></canvas>
+
+      <div id="hud">
+        <div class="model" hidden><!-- un seul modèle montré : le menu de modèle est masqué -->
+          <div class="pick">
+            <div id="hudTitle"></div>
+            <select id="modelSelect" aria-label="Model"></select>
+          </div>
+          <button class="icon" id="prevModel" aria-label="Previous model" title="Previous model  [">‹</button>
+          <button class="icon" id="nextModel" aria-label="Next model" title="Next model  ]">›</button>
+        </div>
+        <div id="hudEyebrow" class="eyebrow">—</div>
+        <div id="hudNote"></div>
+        <button class="link" id="btnCtl" aria-expanded="false" aria-controls="ctls">Change view or sounds</button>
+
+        <div class="ctls" id="ctls">
+          <div class="ctl"><span class="eyebrow">Sounds</span>
+            <div class="seg" id="dsSeg" role="group" aria-label="Dataset">
+              <button data-v="add_test" title="AAD — 78 test sounds">AAD test</button>
+              <button data-v="add_all" title="AAD — 780 sounds (train + val + test)">AAD full</button>
+              <button data-v="emosoundscapes" title="EmoSoundscapes — 1213 sounds, out-of-distribution">EmoSoundscapes</button>
+              <button data-v="bank" id="dsBank" hidden title="The sounds you added">My sounds</button>
+            </div>
+          </div>
+          <div class="ctl"><span class="eyebrow">Shown as</span>
+            <div class="seg" id="viewSeg" role="group" aria-label="View">
+              <button data-v="umap" title="UMAP of the 512-D embeddings: close points sound alike  1">Similarity</button>
+              <button data-v="va" title="Valence / arousal plane, where listeners rated each sound  2">Human ratings</button>
+              <button data-v="vap" title="Valence / arousal plane, where the model predicts each sound  3">Model prediction</button>
+            </div>
+          </div>
+          <div class="ctl"><span class="eyebrow">Color</span>
+            <div class="seg" id="colorSeg" role="group" aria-label="Color">
+              <button data-v="va_true" title="Colour from the valence and arousal rated by listeners">Rated</button>
+              <button data-v="va_pred" title="Colour from the valence and arousal predicted by the model">Predicted</button>
+              <button data-v="error" title="Rank error: color = valence error, size = arousal error">Rank error</button>
+              <button data-v="group" title="Split, category or family, depending on the dataset">Group</button>
+            </div>
+          </div>
+          <div class="ctl" id="umapParams"><span class="eyebrow">UMAP</span>
+            <label>neighbours <select id="nnSelect"></select></label>
+            <label>min. distance <select id="mdSelect"></select></label>
+          </div>
+        </div>
+
+        <div id="hint"><b>Drag</b> across the points to listen, <b>click</b> to select, <b>scroll</b> to change the listening radius. Zoom with <b>+</b> and <b>−</b>, move with the <b>arrow keys</b>.</div>
+      </div>
+
+      <div id="legend">
+        <div class="eyebrow" id="legTitle">Valence and arousal</div>
+        <canvas id="brush" width="160" height="160" aria-label="Filter by zone of the valence / arousal plane"></canvas>
+        <div id="legBody"></div>
+      </div>
+
+      <div id="zoomctl">
+        <button class="icon" id="zIn" aria-label="Zoom +">+</button>
+        <button class="icon" id="zOut" aria-label="Zoom out">−</button>
+        <button class="icon" id="zReset" aria-label="Reset view" title="Reset view  0">⌂</button>
+      </div>
+
+
+      <div id="bankProg" hidden><span id="bankMsg"></span><div class="pbar"><i id="bankFill"></i></div><button class="link" id="bankCancel">Stop</button></div>
+      <div id="toast" role="status" hidden></div>
+      <div id="tip" role="tooltip"></div>
+      <div id="empty" hidden>No data for this combination.</div>
+    </section>
+
+    <aside id="side">
+      <section id="settings" class="card" hidden aria-label="Settings">
+        <div class="cardhead"><h3>Settings</h3><span class="rhead"><button class="link" id="prefReset">Reset</button><button class="fxx" id="setClose" title="Close" aria-label="Close settings">×</button></span></div>
+        <label><span>Point size</span><input type="range" id="pref_size" min="1.2" max="6" step="0.1"><b class="num" id="prefv_size"></b></label>
+        <div class="eyebrow">Listening</div>
+        <label><span>Glow</span><input type="range" id="pref_glow" min="0" max="2.5" step="0.05"><b class="num" id="prefv_glow"></b></label>
+        <label class="chk"><input type="checkbox" id="pref_sizeByA"><span>Point size = arousal <small>(bigger = more aroused; in Rank error: bigger = larger arousal error)</small></span></label>
+        <label><span>Simultaneous sounds</span><input type="range" id="pref_voices" min="1" max="16" step="1"><b class="num" id="prefv_voices"></b></label>
+        <label><span>Listening radius</span><input type="range" id="pref_radius" min="30" max="160" step="1"><b class="num" id="prefv_radius"></b></label>
+        <label><span>Fade-in</span><input type="range" id="pref_fade" min="0.05" max="1.6" step="0.05"><b class="num" id="prefv_fade"></b></label>
+        <label><span>Fade-out</span><input type="range" id="pref_fadeout" min="0.05" max="1.6" step="0.05"><b class="num" id="prefv_fadeout"></b></label>
+        <label><span>Single sound ⇄ cloud</span><input type="range" id="pref_mix" min="0" max="100" step="1"><b class="num" id="prefv_mix"></b></label>
+        <label><span>Listening-head inertia</span><input type="range" id="pref_inertia" min="0.02" max="1.5" step="0.02"><b class="num" id="prefv_inertia"></b></label>
+        <div class="eyebrow">Sync to Live <small>(Max for Live)</small></div>
+        <label><span>Latency compensation</span><input type="range" id="pref_nudge" min="0" max="120" step="1"><b class="num" id="prefv_nudge"></b></label>
+        <p>Tip: scroll the wheel while you drag to widen or narrow the cloud. The longer the <b>fade</b> and the wider the <b>radius</b>, the more the sounds pile up into a cloud (up to 16 voices); a high <b>inertia</b> makes the listening head trail behind the cursor.</p>
+      </section>
+
+      <section class="card" id="rankCard">
+        <div class="cardhead">
+          <h3 id="rankTitle">Ranking</h3>
+          <span class="rhead"><span class="sub num" id="rankN"></span><button class="link" id="rankCsv" title="Save name, valence and arousal of every sound as a CSV file in Downloads">Export CSV</button><button class="link" id="rankToggle" aria-expanded="true" aria-controls="rankTable" title="Show / hide the ranking  R">Hide</button></span>
+        </div>
+        <div id="rankTable" role="table"></div>
+        <p id="rankNote"></p>
+      </section>
+
+      <section class="card" id="selCard">
+        <div class="cardhead"><h3>Selected sound</h3></div>
+        <div id="selEmpty">Click a point</div>
+        <div id="selBody" hidden>
+          <div id="selName"></div>
+          <div id="selChips"></div>
+          <div class="selgrid">
+            <canvas id="miniVA" width="136" height="136" aria-label="True and predicted position in the valence / arousal plane"></canvas>
+            <table id="selTable">
+              <thead><tr><th></th><th>true</th><th>pred.</th><th>Δ</th></tr></thead>
+              <tbody>
+                <tr><th>Valence</th><td id="tVt"></td><td id="tVp"></td><td id="tVd"></td></tr>
+                <tr><th>Arousal</th><td id="tAt"></td><td id="tAp"></td><td id="tAd"></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section id="miniPlayer" class="card" hidden aria-label="Selected sound player">
+      <div class="mphead"><span id="mpName"></span><span id="mpVA" class="num" title="Predicted valence and arousal"></span></div>
+      <canvas id="wave" height="64" aria-label="Waveform — click to seek, drag the handles to set the loop bounds, double-click for the whole sound" title="Click to seek · drag the handles to set the loop bounds · double-click for the whole sound"></canvas>
+      <div class="player">
+        <button class="tog" id="btnPlay" aria-label="Play / pause">Pause</button>
+        <button class="tog" id="btnLoop" aria-pressed="false" aria-label="Loop the selected sound" title="Loop">Loop</button>
+        <select id="selSync" hidden aria-label="Sync to Live's beat" title="Start and restart on Live's beat (Max for Live only)  Q">
+          <option value="0">Sync off</option><option value="1">Beat</option><option value="2">Bar</option><option value="3">2 bars</option>
+        </select>
+        <span class="num" id="playTime">0.0 / 6.0 s</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="dropveil"><div>Drop sounds to embed</div></div>
+
+  <div id="loader">
+    <div class="loadbox">
+      <h1>Affective Meter</h1>
+      <div class="loadbar"><i id="loadFill"></i></div>
+      <div id="loadMsg" class="num">Reading embeddings.json…</div>
+    </div>
+  </div>
+
+  <div id="help" hidden role="dialog" aria-label="Shortcuts">
+    <div class="helpbox card">
+      <div class="cardhead"><h3>Shortcuts</h3><button class="icon" id="helpClose" aria-label="Close">×</button></div>
+      <dl>
+        <dt>1 · 2 · 3</dt><dd>Similarity · Human ratings · Model prediction</dd>
+        <dt>C</dt><dd>cycle the color mode</dd>
+        <dt>L</dt><dd>continuous listening under the cursor (no click needed)</dd>
+        <dt>A</dt><dd>show the 36 Russell anchors</dd>
+        <dt>R</dt><dd>show / hide the ranking</dd>
+        <dt>Q</dt><dd>cycle the sync grid — off · beat · bar · 2 bars (inside Live: start and loop on the beat)</dd>
+        <dt>Space</dt><dd>play / pause the selected sound (the Loop button makes it repeat)</dd>
+        <dt>T</dt><dd>light / dark</dd>
+        <dt>+ · −</dt><dd>zoom in · out — the buttons at the bottom right do the same</dd>
+        <dt>← ↑ → ↓</dt><dd>move the view</dd>
+        <dt>⇧ →</dt><dd>next dataset</dd>
+        <dt>0</dt><dd>reset the view</dd>
+        <dt>Wheel</dt><dd>sets the <b>listening radius</b> (it never moves the view)</dd>
+        <dt>Esc</dt><dd>clear everything (point, filter, group, panels)</dd>
+      </dl>
+      <p>In the <b>legend</b>, draw a rectangle on the valence / arousal plane: sounds whose label falls inside stay visible, the others fade out — in <i>every</i> view. That is how you see where, in the UMAP, the “tense” or “serene” sounds live.</p>
+      <p class="testnote" hidden><b>Test version.</b> This page runs a <b>light model</b> (CLAP and a kernel ridge regression, about 230 MB) in your browser, and nothing is uploaded. The full model — six audio encoders fused — runs in the Max patches and with the local server; its predictions are a little better.</p>
+      <p>Affective Meter is a project of <a href="https://www.ircam.fr/" target="_blank" rel="noopener">IRCAM</a>.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
