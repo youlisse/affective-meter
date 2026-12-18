@@ -15,7 +15,7 @@ Ce que ça contrôle (chaque point a déjà attrapé un vrai bug) :
 Les captures sont écrites dans --out ; les ouvrir et les REGARDER : cette sonde ne voit pas la laideur.
 """
 
-import argparse, pathlib, sys, time, urllib.request
+import argparse, pathlib, sys, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from cdp import Chrome
@@ -226,7 +226,7 @@ else:
         c.pump(1.5)
         ok("viz: sélection → son décodé", c.js("!!(__p8.audio.solo && __p8.audio.solo.ent)"))
         if a.bank and up(a.url + "/models"):
-            import glob, os
+            import glob
 
             fs = sorted(
                 glob.glob(

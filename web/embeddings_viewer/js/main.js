@@ -729,6 +729,229 @@ function render(now) {
   emitHead(now);
 }
 
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+
+function drawFx(t, sc) {
+  const c = fctx;
+  c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  c.clearRect(0, 0, W, H);
+  c.font = '10.5px Helv, "Helvetica Neue", Helvetica, Arial, sans-serif';
+
+  // 1 — repère V·A : cercles, axes, ancres, enveloppe
+  if (fxs.grid > 0.01) {
+    const g = fxs.grid,
+      X = w2sx,
+      Y = w2sy;
+    const th = T.dark ? 'dark' : 'light',
+      GK = clamp(PREF.glow / 1.2, 0, 1.6) * (T.dark ? 1.3 : 1);
+    const ring = c.createConicGradient?.(0, X(0), Y(0)) ?? c.createLinearGradient(X(-1), 0, X(1), 0); // l'anneau suit les deux axes : couleur de (cos, sin) ; ponytail : vieux Safari = dégradé droit
+    for (let k = 0; k <= 24; k++) {
+      const ang = (k / 24) * 2 * Math.PI;
+      ring.addColorStop(k / 24, rgba(vaCol(Math.cos(ang), -Math.sin(ang)), 1));
+    }
+    c.strokeStyle = ring;
+    c.beginPath();
+    c.arc(X(0), Y(0), sc, 0, 7);
+    c.globalAlpha = (0.2 / 12) * g * GK; // lueur : 12 couches de 2 à 24 px de large qui s'additionnent → alpha 0,2 (l'ancien pic) sur le trait, puis rampe jusqu'à 0 à 12 px
+    for (let k = 1; k <= 12; k++) {
+      c.lineWidth = 2 * k;
+      c.stroke();
+    }
+    c.lineWidth = 1.6;
+    c.globalAlpha = 0.9 * g;
+    c.stroke();
+    c.globalAlpha = 1;
+    c.lineWidth = 1;
+    c.strokeStyle = rgba(T.line, 0.28 * g);
+    c.beginPath();
+    c.arc(X(0), Y(0), sc * 0.5, 0, 7);
+    c.stroke();
+    c.strokeStyle = rgba(T.line, 0.5 * g);
+    c.beginPath();
+    c.moveTo(X(-1.14), Y(0));
+    c.lineTo(X(1.14), Y(0));
+    c.moveTo(X(0), Y(-1.14));
+    c.lineTo(X(0), Y(1.14));
+    c.stroke();
+    // libellés des pôles : au-delà des ancres cardinales (qui portent leur propre mot à l'extérieur du cercle)
+    c.fillStyle = rgba(T.dim, 0.95 * g);
+    c.textBaseline = 'middle';
+    c.textAlign = 'center';
+    c.fillText('high arousal', X(0), Y(1.23));
+    c.fillText('low arousal', X(0), Y(-1.23));
+    if (W >= 560) {
+      c.textAlign = 'right';
+      c.fillText('negative valence', X(-1.33), Y(0));
+      c.textAlign = 'left';
+      c.fillText('positive valence', X(1.33), Y(0));
+    }
+  }
+  if (fxs.hull > 0.01 && hull.length) {
+    c.beginPath();
+    hull.forEach((p, i) => (i ? c.lineTo(w2sx(p.v), w2sy(p.a)) : c.moveTo(w2sx(p.v), w2sy(p.a))));
+    c.closePath();
+    c.fillStyle = rgba(T.accent, 0.06 * fxs.hull);
+    c.fill();
+    c.setLineDash([5, 5]);
+    c.strokeStyle = rgba(T.fg, 0.55 * fxs.hull);
+    c.lineWidth = 1.1;
+    c.stroke();
+    c.setLineDash([]);
+  }
+  if (fxs.anch > 0.01) {
+    const a = fxs.anch;
+    for (const p of anchorList) {
+      const x = w2sx(p.v),
+        y = w2sy(p.a);
+      c.fillStyle = rgba(T.fg, 0.5 * a);
+      c.beginPath();
+      c.arc(x, y, p.cardinal ? 2.8 : 1.9, 0, 7);
+      c.fill();
+      let la = p.cardinal ? 0.9 : 0;
+      if (!p.cardinal && cursor.in) la = clamp(1 - Math.hypot(x - ptr.x, y - ptr.y) / 80, 0, 1) * 0.95;
+      if (la < 0.03) continue;
+      const len = Math.hypot(p.v, p.a) || 1,
+        ox = p.cardinal ? (p.v / len) * 9 : 6,
+        oy = p.cardinal ? -(p.a / len) * 9 : 0;
+      c.textAlign = p.cardinal ? (p.v > 0.3 ? 'left' : p.v < -0.3 ? 'right' : 'center') : 'left';
+      c.lineWidth = 3;
+      c.strokeStyle = rgba(T.bg, 0.85 * la * a);
+      c.strokeText(p.label, x + ox, y + oy);
+      c.fillStyle = rgba(T.fg, la * a);
+      c.fillText(p.label, x + ox, y + oy);
+    }
+  }
+
+  // 2 — résidus : un trait du label réel jusqu'au point (nul tant que le point est sur le label réel)
+  if (fxs.resid > 0.01 && A) {
+    c.strokeStyle = rgba(T.fg, clamp(1.2 / Math.sqrt(A.n), 0.02, 0.14) * fxs.resid);
+    c.lineWidth = 1;
+    c.beginPath();
+    for (let i = 0; i < A.n; i++) {
+      if (A.dim[i] > 0.5 || A.pop[i] < 0.5) continue;
+      const x0 = w2sx(scene.vt[i]),
+        y0 = w2sy(scene.at[i]),
+        x1 = w2sx(A.px[i]),
+        y1 = w2sy(A.py[i]);
+      if (Math.abs(x1 - x0) + Math.abs(y1 - y0) < 3) continue;
+      c.moveTo(x0, y0);
+      c.lineTo(x1, y1);
+    }
+    c.stroke();
+  }
+
+  // 3 — sélection : anneau, onde, fantôme de l'autre position
+  if (S.sel >= 0 && A && S.sel < A.n) {
+    const i = S.sel,
+      x = w2sx(A.px[i]),
+      y = w2sy(A.py[i]);
+    const age = t - selT0,
+      hc = T.dark ? null : pointColor(i); // mode clair : tout ce qui entoure le point prend SA couleur (celle de la roue), jamais du noir
+    if (age < 0.8 && !REDUCED) {
+      const k = 1 - Math.pow(1 - age / 0.8, 3);
+      c.strokeStyle = rgba(hc || T.accent, (1 - k) * 0.9);
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.arc(x, y, 8 + 34 * k, 0, 7);
+      c.stroke();
+    }
+    c.shadowColor = rgba(hc || T.accent, 0.95);
+    c.shadowBlur = 14 * PREF.glow; // lueur de l'anneau de sélection
+    c.strokeStyle = rgba(hc || T.fg, 0.95);
+    c.lineWidth = 1.6;
+    c.beginPath();
+    c.arc(x, y, 8.5 + A.pulse[i] * 5, 0, 7);
+    c.stroke();
+    c.shadowBlur = 0;
+    if ((S.view === 'va' || S.view === 'vap') && !scene.noTruth) {
+      // « true » n'existe que s'il y a un label humain : pas pour « My sounds »
+      const gx = w2sx(S.view === 'va' ? scene.vp[i] : scene.vt[i]),
+        gy = w2sy(S.view === 'va' ? scene.ap[i] : scene.at[i]);
+      c.setLineDash([3, 4]);
+      c.strokeStyle = rgba(hc || T.fg, 0.8);
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(gx, gy);
+      c.stroke();
+      c.setLineDash([]);
+      c.strokeStyle = rgba(hc || T.fg, 0.9);
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.arc(gx, gy, 5.2, 0, 7);
+      c.stroke();
+      c.fillStyle = rgba(T.fg, 0.9);
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      c.lineWidth = 3;
+      c.strokeStyle = rgba(T.bg, 0.85);
+      const lab = S.view === 'va' ? 'predicted' : 'true';
+      c.strokeText(lab, gx + 9, gy);
+      c.fillText(lab, gx + 9, gy);
+    }
+  }
+
+  // 4 — écoute : anneau par voix, disque d'écoute autour du curseur
+  if (audio.ctx)
+    for (const k of audio.voiceKeys) {
+      if (k >= A.n) continue;
+      const lv = audio.level(k),
+        hc = T.dark ? null : pointColor(k);
+      c.shadowColor = rgba(hc || T.accent, 0.9);
+      c.shadowBlur = (6 + 14 * lv) * PREF.glow; // les voix qui jouent rayonnent
+      c.strokeStyle = rgba(hc || T.fg, 0.28 + 0.4 * lv);
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.arc(w2sx(A.px[k]), w2sy(A.py[k]), 9 + lv * 12, 0, 7);
+      c.stroke();
+      c.shadowBlur = 0;
+    }
+  if (
+    exploring ||
+    (S.listen && cursor.in && !drivingNow()) ||
+    remoteListen > 0 ||
+    performance.now() - radiusFlash < 900
+  ) {
+    const R = PREF.radius,
+      aura = c.createRadialGradient(cursor.sx, cursor.sy, 0, cursor.sx, cursor.sy, R);
+    const sc2 = scaleNow(),
+      wc =
+        S.view === 'va' || S.view === 'vap'
+          ? vaCol((cursor.sx - W / 2) / sc2 + cam.x, cam.y - (cursor.sy - H / 2) / sc2)
+          : S.hov >= 0
+            ? pointColor(S.hov)
+            : T.dim;
+    const lc = T.dark ? T.accent : wc; // mode clair : blanc estompé au centre, contour et point de la couleur du plan (jamais de noir)
+    if (T.dark) {
+      aura.addColorStop(0, rgba(T.accent, 0.2));
+      aura.addColorStop(0.6, rgba(T.accent, 0.07));
+      aura.addColorStop(1, rgba(T.accent, 0));
+    } else {
+      aura.addColorStop(0, 'rgba(255,255,255,0.06)');
+      aura.addColorStop(0.7, 'rgba(255,255,255,0.32)');
+      aura.addColorStop(1, 'rgba(255,255,255,0.5)');
+    }
+    c.fillStyle = aura;
+    c.beginPath();
+    c.arc(cursor.sx, cursor.sy, R, 0, 7);
+    c.fill();
+    c.strokeStyle = rgba(lc, T.dark ? 0.4 : 0.9);
+    c.lineWidth = T.dark ? 1 : 1.4;
+    c.beginPath();
+    c.arc(cursor.sx, cursor.sy, R, 0, 7);
+    c.stroke();
+    c.fillStyle = rgba(T.dark ? T.fg : lc, 0.85);
+    c.beginPath();
+    c.arc(cursor.sx, cursor.sy, 2.2, 0, 7);
+    c.fill();
+    if (performance.now() - radiusFlash < 900) {
+      c.fillStyle = rgba(T.dark ? T.fg : T.dim, 0.75);
+      c.textAlign = 'center';
+      c.fillText(Math.round(PREF.radius) + ' px', cursor.sx, cursor.sy - PREF.radius - 9);
+    }
+  }
+}
+
 /* ── Aperçu pour Max : les points en petit, dans la bande du device Live ───────────────────────
    Dans un `jweb`, window.max.outlet(…) sort par la sortie du jweb. Un seul liste : n, sel, puis 5 entiers par point
    (x, y dans 0..1000 — y vers le bas —, couleur 0xRRGGBB, taille ×100, visibilité 0..100). Hors Max : rien. */
@@ -1007,25 +1230,6 @@ function stopRemoteListen() {
   if (!exploring && !S.listen) audio.stopVoices();
   kick();
 }
-/* Sans Loop, un son choisi est désélectionné 10 s après le clic (ou après le dernier Play / Replay) ; avec Loop, il reste. */
-let selTimer = 0;
-function armDeselect() {
-  clearTimeout(selTimer);
-  if (S.sel >= 0 && !PREF.loop)
-    selTimer = setTimeout(() => {
-      if (S.sel >= 0 && !PREF.loop) select(-1);
-    }, 10000);
-}
-function toggleLoop() {
-  PREF.loop = PREF.loop ? 0 : 1;
-  store.set('p8.pref', JSON.stringify(PREF));
-  prefApply();
-  armDeselect();
-  if (PREF.loop) {
-    audio.restartIfEnded();
-    kick();
-  }
-}
 /* Lecteur pour la bande du device : nom + forme d'onde (une fois par son), puis position / niveau à ~20 Hz.
    « ui none » quand plus aucun son n'est sélectionné. */
 let uiRegion = null,
@@ -1173,229 +1377,6 @@ function emitMini(now, trailing = false) {
     mx.outlet('pts', ...out);
   } catch {
     /* Max absent ou occupé : on réessaiera au prochain cycle */
-  }
-}
-
-const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
-
-function drawFx(t, sc) {
-  const c = fctx;
-  c.setTransform(DPR, 0, 0, DPR, 0, 0);
-  c.clearRect(0, 0, W, H);
-  c.font = '10.5px Helv, "Helvetica Neue", Helvetica, Arial, sans-serif';
-
-  // 1 — repère V·A : cercles, axes, ancres, enveloppe
-  if (fxs.grid > 0.01) {
-    const g = fxs.grid,
-      X = w2sx,
-      Y = w2sy;
-    const th = T.dark ? 'dark' : 'light',
-      GK = clamp(PREF.glow / 1.2, 0, 1.6) * (T.dark ? 1.3 : 1);
-    const ring = c.createConicGradient?.(0, X(0), Y(0)) ?? c.createLinearGradient(X(-1), 0, X(1), 0); // l'anneau suit les deux axes : couleur de (cos, sin) ; ponytail : vieux Safari = dégradé droit
-    for (let k = 0; k <= 24; k++) {
-      const ang = (k / 24) * 2 * Math.PI;
-      ring.addColorStop(k / 24, rgba(vaCol(Math.cos(ang), -Math.sin(ang)), 1));
-    }
-    c.strokeStyle = ring;
-    c.beginPath();
-    c.arc(X(0), Y(0), sc, 0, 7);
-    c.globalAlpha = (0.2 / 12) * g * GK; // lueur : 12 couches de 2 à 24 px de large qui s'additionnent → alpha 0,2 (l'ancien pic) sur le trait, puis rampe jusqu'à 0 à 12 px
-    for (let k = 1; k <= 12; k++) {
-      c.lineWidth = 2 * k;
-      c.stroke();
-    }
-    c.lineWidth = 1.6;
-    c.globalAlpha = 0.9 * g;
-    c.stroke();
-    c.globalAlpha = 1;
-    c.lineWidth = 1;
-    c.strokeStyle = rgba(T.line, 0.28 * g);
-    c.beginPath();
-    c.arc(X(0), Y(0), sc * 0.5, 0, 7);
-    c.stroke();
-    c.strokeStyle = rgba(T.line, 0.5 * g);
-    c.beginPath();
-    c.moveTo(X(-1.14), Y(0));
-    c.lineTo(X(1.14), Y(0));
-    c.moveTo(X(0), Y(-1.14));
-    c.lineTo(X(0), Y(1.14));
-    c.stroke();
-    // libellés des pôles : au-delà des ancres cardinales (qui portent leur propre mot à l'extérieur du cercle)
-    c.fillStyle = rgba(T.dim, 0.95 * g);
-    c.textBaseline = 'middle';
-    c.textAlign = 'center';
-    c.fillText('high arousal', X(0), Y(1.23));
-    c.fillText('low arousal', X(0), Y(-1.23));
-    if (W >= 560) {
-      c.textAlign = 'right';
-      c.fillText('negative valence', X(-1.33), Y(0));
-      c.textAlign = 'left';
-      c.fillText('positive valence', X(1.33), Y(0));
-    }
-  }
-  if (fxs.hull > 0.01 && hull.length) {
-    c.beginPath();
-    hull.forEach((p, i) => (i ? c.lineTo(w2sx(p.v), w2sy(p.a)) : c.moveTo(w2sx(p.v), w2sy(p.a))));
-    c.closePath();
-    c.fillStyle = rgba(T.accent, 0.06 * fxs.hull);
-    c.fill();
-    c.setLineDash([5, 5]);
-    c.strokeStyle = rgba(T.fg, 0.55 * fxs.hull);
-    c.lineWidth = 1.1;
-    c.stroke();
-    c.setLineDash([]);
-  }
-  if (fxs.anch > 0.01) {
-    const a = fxs.anch;
-    for (const p of anchorList) {
-      const x = w2sx(p.v),
-        y = w2sy(p.a);
-      c.fillStyle = rgba(T.fg, 0.5 * a);
-      c.beginPath();
-      c.arc(x, y, p.cardinal ? 2.8 : 1.9, 0, 7);
-      c.fill();
-      let la = p.cardinal ? 0.9 : 0;
-      if (!p.cardinal && cursor.in) la = clamp(1 - Math.hypot(x - ptr.x, y - ptr.y) / 80, 0, 1) * 0.95;
-      if (la < 0.03) continue;
-      const len = Math.hypot(p.v, p.a) || 1,
-        ox = p.cardinal ? (p.v / len) * 9 : 6,
-        oy = p.cardinal ? -(p.a / len) * 9 : 0;
-      c.textAlign = p.cardinal ? (p.v > 0.3 ? 'left' : p.v < -0.3 ? 'right' : 'center') : 'left';
-      c.lineWidth = 3;
-      c.strokeStyle = rgba(T.bg, 0.85 * la * a);
-      c.strokeText(p.label, x + ox, y + oy);
-      c.fillStyle = rgba(T.fg, la * a);
-      c.fillText(p.label, x + ox, y + oy);
-    }
-  }
-
-  // 2 — résidus : un trait du label réel jusqu'au point (nul tant que le point est sur le label réel)
-  if (fxs.resid > 0.01 && A) {
-    c.strokeStyle = rgba(T.fg, clamp(1.2 / Math.sqrt(A.n), 0.02, 0.14) * fxs.resid);
-    c.lineWidth = 1;
-    c.beginPath();
-    for (let i = 0; i < A.n; i++) {
-      if (A.dim[i] > 0.5 || A.pop[i] < 0.5) continue;
-      const x0 = w2sx(scene.vt[i]),
-        y0 = w2sy(scene.at[i]),
-        x1 = w2sx(A.px[i]),
-        y1 = w2sy(A.py[i]);
-      if (Math.abs(x1 - x0) + Math.abs(y1 - y0) < 3) continue;
-      c.moveTo(x0, y0);
-      c.lineTo(x1, y1);
-    }
-    c.stroke();
-  }
-
-  // 3 — sélection : anneau, onde, fantôme de l'autre position
-  if (S.sel >= 0 && A && S.sel < A.n) {
-    const i = S.sel,
-      x = w2sx(A.px[i]),
-      y = w2sy(A.py[i]);
-    const age = t - selT0,
-      hc = T.dark ? null : pointColor(i); // mode clair : tout ce qui entoure le point prend SA couleur (celle de la roue), jamais du noir
-    if (age < 0.8 && !REDUCED) {
-      const k = 1 - Math.pow(1 - age / 0.8, 3);
-      c.strokeStyle = rgba(hc || T.accent, (1 - k) * 0.9);
-      c.lineWidth = 2.4;
-      c.beginPath();
-      c.arc(x, y, 8 + 34 * k, 0, 7);
-      c.stroke();
-    }
-    c.shadowColor = rgba(hc || T.accent, 0.95);
-    c.shadowBlur = 14 * PREF.glow; // lueur de l'anneau de sélection
-    c.strokeStyle = rgba(hc || T.fg, 0.95);
-    c.lineWidth = 1.6;
-    c.beginPath();
-    c.arc(x, y, 8.5 + A.pulse[i] * 5, 0, 7);
-    c.stroke();
-    c.shadowBlur = 0;
-    if ((S.view === 'va' || S.view === 'vap') && !scene.noTruth) {
-      // « true » n'existe que s'il y a un label humain : pas pour « My sounds »
-      const gx = w2sx(S.view === 'va' ? scene.vp[i] : scene.vt[i]),
-        gy = w2sy(S.view === 'va' ? scene.ap[i] : scene.at[i]);
-      c.setLineDash([3, 4]);
-      c.strokeStyle = rgba(hc || T.fg, 0.8);
-      c.lineWidth = 1.2;
-      c.beginPath();
-      c.moveTo(x, y);
-      c.lineTo(gx, gy);
-      c.stroke();
-      c.setLineDash([]);
-      c.strokeStyle = rgba(hc || T.fg, 0.9);
-      c.lineWidth = 1.4;
-      c.beginPath();
-      c.arc(gx, gy, 5.2, 0, 7);
-      c.stroke();
-      c.fillStyle = rgba(T.fg, 0.9);
-      c.textAlign = 'left';
-      c.textBaseline = 'middle';
-      c.lineWidth = 3;
-      c.strokeStyle = rgba(T.bg, 0.85);
-      const lab = S.view === 'va' ? 'predicted' : 'true';
-      c.strokeText(lab, gx + 9, gy);
-      c.fillText(lab, gx + 9, gy);
-    }
-  }
-
-  // 4 — écoute : anneau par voix, disque d'écoute autour du curseur
-  if (audio.ctx)
-    for (const k of audio.voiceKeys) {
-      if (k >= A.n) continue;
-      const lv = audio.level(k),
-        hc = T.dark ? null : pointColor(k);
-      c.shadowColor = rgba(hc || T.accent, 0.9);
-      c.shadowBlur = (6 + 14 * lv) * PREF.glow; // les voix qui jouent rayonnent
-      c.strokeStyle = rgba(hc || T.fg, 0.28 + 0.4 * lv);
-      c.lineWidth = 1.1;
-      c.beginPath();
-      c.arc(w2sx(A.px[k]), w2sy(A.py[k]), 9 + lv * 12, 0, 7);
-      c.stroke();
-      c.shadowBlur = 0;
-    }
-  if (
-    exploring ||
-    (S.listen && cursor.in && !drivingNow()) ||
-    remoteListen > 0 ||
-    performance.now() - radiusFlash < 900
-  ) {
-    const R = PREF.radius,
-      aura = c.createRadialGradient(cursor.sx, cursor.sy, 0, cursor.sx, cursor.sy, R);
-    const sc2 = scaleNow(),
-      wc =
-        S.view === 'va' || S.view === 'vap'
-          ? vaCol((cursor.sx - W / 2) / sc2 + cam.x, cam.y - (cursor.sy - H / 2) / sc2)
-          : S.hov >= 0
-            ? pointColor(S.hov)
-            : T.dim;
-    const lc = T.dark ? T.accent : wc; // mode clair : blanc estompé au centre, contour et point de la couleur du plan (jamais de noir)
-    if (T.dark) {
-      aura.addColorStop(0, rgba(T.accent, 0.2));
-      aura.addColorStop(0.6, rgba(T.accent, 0.07));
-      aura.addColorStop(1, rgba(T.accent, 0));
-    } else {
-      aura.addColorStop(0, 'rgba(255,255,255,0.06)');
-      aura.addColorStop(0.7, 'rgba(255,255,255,0.32)');
-      aura.addColorStop(1, 'rgba(255,255,255,0.5)');
-    }
-    c.fillStyle = aura;
-    c.beginPath();
-    c.arc(cursor.sx, cursor.sy, R, 0, 7);
-    c.fill();
-    c.strokeStyle = rgba(lc, T.dark ? 0.4 : 0.9);
-    c.lineWidth = T.dark ? 1 : 1.4;
-    c.beginPath();
-    c.arc(cursor.sx, cursor.sy, R, 0, 7);
-    c.stroke();
-    c.fillStyle = rgba(T.dark ? T.fg : lc, 0.85);
-    c.beginPath();
-    c.arc(cursor.sx, cursor.sy, 2.2, 0, 7);
-    c.fill();
-    if (performance.now() - radiusFlash < 900) {
-      c.fillStyle = rgba(T.dark ? T.fg : T.dim, 0.75);
-      c.textAlign = 'center';
-      c.fillText(Math.round(PREF.radius) + ' px', cursor.sx, cursor.sy - PREF.radius - 9);
-    }
   }
 }
 
@@ -1646,6 +1627,26 @@ function drawMini() {
   if (!scene.noTruth) c.fillText('● true   ', 2, S0 - 3);
   c.fillStyle = rgba(T.fg, 1);
   c.fillText('● predicted', scene.noTruth ? 2 : 42, S0 - 3);
+}
+
+/* Sans Loop, un son choisi est désélectionné 10 s après le clic (ou après le dernier Play / Replay) ; avec Loop, il reste. */
+let selTimer = 0;
+function armDeselect() {
+  clearTimeout(selTimer);
+  if (S.sel >= 0 && !PREF.loop)
+    selTimer = setTimeout(() => {
+      if (S.sel >= 0 && !PREF.loop) select(-1);
+    }, 10000);
+}
+function toggleLoop() {
+  PREF.loop = PREF.loop ? 0 : 1;
+  store.set('p8.pref', JSON.stringify(PREF));
+  prefApply();
+  armDeselect();
+  if (PREF.loop) {
+    audio.restartIfEnded();
+    kick();
+  }
 }
 
 /* ── Légende & filtre ──────────────────────────────────────────────────────── */
@@ -1980,6 +1981,14 @@ function renderHud(animate) {
   let note = linear ? 'A linear projection (PCA): too few sounds for UMAP.' : VIEW_NOTE[S.view];
   if (scene.grp.note) note += ` ${scene.grp.note}.`;
   $('hudNote').innerHTML = note;
+}
+
+/* écran compact : les réglages (jeu, vue, couleur, UMAP) s'ouvrent à la demande — voir viewer.css */
+function setCtl(open) {
+  $('hud').classList.toggle('open', open);
+  $('btnCtl').setAttribute('aria-expanded', open);
+  $('btnCtl').textContent = open ? 'Done' : 'Change view or sounds';
+  if (open) segRefresh(); // les onglets étaient en display:none : leurs traits lumineux n'avaient pas de largeur
 }
 
 /* ── Changements d'état ────────────────────────────────────────────────────── */
@@ -2440,6 +2449,59 @@ function prefApply() {
   }
   kick();
 }
+
+function setMini(on) {
+  // le lecteur n'existe que quand un son est sélectionné
+  $('miniPlayer').hidden = !on;
+  document.querySelector('main').classList.toggle('has-mini', on);
+}
+function toggleRank() {
+  PREF.rank = PREF.rank ? 0 : 1;
+  store.set('p8.pref', JSON.stringify(PREF));
+  prefApply();
+  if (PREF.rank) renderRank(); // le tableau était masqué (hauteur 0) : on recentre la ligne courante
+}
+/* Les réglages prennent la place du classement et du son choisi dans la colonne de droite ; la croix (ou Échap) les referme. */
+function setSettings(open) {
+  $('settings').hidden = !open;
+  $('btnSet').setAttribute('aria-pressed', open);
+  $('side').classList.toggle('settings-open', open);
+  if (!open && PREF.rank) renderRank();
+}
+function prefInit() {
+  try {
+    Object.assign(PREF, JSON.parse(store.get('p8.pref') || '{}'));
+  } catch {
+    /* valeurs par défaut */
+  }
+  PREF.loop = PREF_DEFAULT.loop; // Loop coupé à chaque ouverture, comme les effets (même si un ancien réglage enregistré le laissait actif)
+  for (const k of Object.keys(PREF)) if (!(k in PREF_DEFAULT) || !isFinite(PREF[k])) PREF[k] = PREF_DEFAULT[k];
+  for (const k of Object.keys(PREF_SPEC)) {
+    const inp = $('pref_' + k);
+    if (!inp) continue;
+    inp.oninput = () => {
+      PREF[k] = +inp.value;
+      store.set('p8.pref', JSON.stringify(PREF));
+      prefApply();
+    };
+  }
+  const cb = $('pref_sizeByA');
+  cb.onchange = () => {
+    PREF.sizeByA = cb.checked ? 1 : 0;
+    store.set('p8.pref', JSON.stringify(PREF));
+    prefApply();
+    if (scene) recolor();
+  };
+  $('prefReset').onclick = () => {
+    Object.assign(PREF, PREF_DEFAULT);
+    store.set('p8.pref', JSON.stringify(PREF));
+    prefApply();
+    if (scene) recolor();
+  };
+  $('btnSet').onclick = () => setSettings($('settings').hidden);
+  $('setClose').onclick = () => setSettings(false);
+  prefApply();
+}
 /* ── Calage sur les temps forts de Live (device Max for Live) ──────────────────────────────────────
    Max envoie « beat bars beats units res tempo num den state » à chaque noire (metro 4n → transport, qui suit Live). On garde la
    dernière position et on prolonge au tempo : le prochain trait de grille (temps / mesure / 2 mesures) est une extrapolation, pas
@@ -2495,58 +2557,6 @@ function warmAll() {
     if (u) urls.push(u);
   }
   audio.prefetch(urls);
-}
-function setMini(on) {
-  // le lecteur n'existe que quand un son est sélectionné
-  $('miniPlayer').hidden = !on;
-  document.querySelector('main').classList.toggle('has-mini', on);
-}
-function toggleRank() {
-  PREF.rank = PREF.rank ? 0 : 1;
-  store.set('p8.pref', JSON.stringify(PREF));
-  prefApply();
-  if (PREF.rank) renderRank(); // le tableau était masqué (hauteur 0) : on recentre la ligne courante
-}
-/* Les réglages prennent la place du classement et du son choisi dans la colonne de droite ; la croix (ou Échap) les referme. */
-function setSettings(open) {
-  $('settings').hidden = !open;
-  $('btnSet').setAttribute('aria-pressed', open);
-  $('side').classList.toggle('settings-open', open);
-  if (!open && PREF.rank) renderRank();
-}
-function prefInit() {
-  try {
-    Object.assign(PREF, JSON.parse(store.get('p8.pref') || '{}'));
-  } catch {
-    /* valeurs par défaut */
-  }
-  PREF.loop = PREF_DEFAULT.loop; // Loop coupé à chaque ouverture, comme les effets (même si un ancien réglage enregistré le laissait actif)
-  for (const k of Object.keys(PREF)) if (!(k in PREF_DEFAULT) || !isFinite(PREF[k])) PREF[k] = PREF_DEFAULT[k];
-  for (const k of Object.keys(PREF_SPEC)) {
-    const inp = $('pref_' + k);
-    if (!inp) continue;
-    inp.oninput = () => {
-      PREF[k] = +inp.value;
-      store.set('p8.pref', JSON.stringify(PREF));
-      prefApply();
-    };
-  }
-  const cb = $('pref_sizeByA');
-  cb.onchange = () => {
-    PREF.sizeByA = cb.checked ? 1 : 0;
-    store.set('p8.pref', JSON.stringify(PREF));
-    prefApply();
-    if (scene) recolor();
-  };
-  $('prefReset').onclick = () => {
-    Object.assign(PREF, PREF_DEFAULT);
-    store.set('p8.pref', JSON.stringify(PREF));
-    prefApply();
-    if (scene) recolor();
-  };
-  $('btnSet').onclick = () => setSettings($('settings').hidden);
-  $('setClose').onclick = () => setSettings(false);
-  prefApply();
 }
 
 /* ── Banque de sons « My sounds » ──────────────────────────────────────────── */
@@ -2788,14 +2798,6 @@ function bankInit() {
     veil.classList.remove('on');
     B.fromDrop(e.dataTransfer).then(addSounds);
   });
-}
-
-/* écran compact : les réglages (jeu, vue, couleur, UMAP) s'ouvrent à la demande — voir viewer.css */
-function setCtl(open) {
-  $('hud').classList.toggle('open', open);
-  $('btnCtl').setAttribute('aria-expanded', open);
-  $('btnCtl').textContent = open ? 'Done' : 'Change view or sounds';
-  if (open) segRefresh(); // les onglets étaient en display:none : leurs traits lumineux n'avaient pas de largeur
 }
 
 /* ── Clavier ───────────────────────────────────────────────────────────────── */

@@ -1,4 +1,4 @@
-import glob, json, struct, sys, copy, os
+import glob, json, struct, sys, os
 
 ROOT = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(sys.argv[1]))), "web"

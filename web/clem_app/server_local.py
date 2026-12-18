@@ -9,7 +9,7 @@ Usage :
   ~/.venvs/p8_local/bin/python server_local.py [--port 8010]
 """
 
-import argparse, csv, io, json, os, re, sys, threading, time, warnings
+import argparse, csv, io, os, re, sys, threading, time, warnings
 
 warnings.filterwarnings("ignore", message="n_jobs value 1 overridden")  # umap : random_state ⇒ un seul cœur, voulu
 import numpy as np
