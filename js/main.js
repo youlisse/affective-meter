@@ -1026,7 +1026,8 @@ const VIEW_NOTE = {
 function renderHud(animate) {
   if (!scene.n && data.none) {
     $('hudEyebrow').textContent = 'No sounds yet';
-    $('hudNote').innerHTML = 'Drop audio files or folders anywhere on the page, or press <b>Add sounds</b>: each one is placed on a map by its predicted valence and arousal.';
+    $('hudNote').innerHTML = (window.max ? 'Press <b>Add folder…</b> in the device to load your sounds' : 'Drop audio files or folders anywhere on the page, or press <b>Add sounds</b>')   // dans Live, le glisser-déposer ne marche pas
+      + ': each one is placed on a map by its predicted valence and arousal.';
     return;
   }
   const isB = S.ds === 'bank', linear = isB && S.view === 'umap' && bank.method === 'pca';
@@ -1073,7 +1074,7 @@ async function changeUmap() {
 }
 
 async function changeDataset(ds, force = false) {
-  if ((ds === S.ds && !force) || transitioning || (ds === 'bank' && !bank)) return;
+  if ((ds === S.ds && !force) || transitioning || (ds === 'bank' ? !bank : !data.datasets[ds])) return;   // pas de banque de référence : rien à changer
   transitioning = true;
   try {                                           // sans finally, une exception ici laissait `transitioning` à true : plus aucun changement possible
     audio.stopVoices(); audio.stopSolo(); S.sel = -1; S.hov = -1; S.brush = null; if (ds !== S.ds) S.off.clear();     // les mêmes dossiers rajoutés à la banque gardent leur filtre

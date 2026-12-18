@@ -1,6 +1,6 @@
 /* local.js — la version en ligne (GitHub Pages), sans serveur : le modèle tourne ICI, dans le navigateur, et les sons du visiteur
    ne quittent pas sa machine. N'est chargé que dans site/ (fabriqué par tools/make_site.py).
-   Mêmes étapes que max/affective_prediction/predict.py : mono, 48 kHz, 10 premières secondes, sonie en LUFS ; le reste
+   Mêmes étapes que affective_prediction/predict.py : mono, 48 kHz, 10 premières secondes, sonie en LUFS ; le reste
    (spectrogramme, CLAP, KRR) est dans model/part*.bin (voir tools/export_onnx.py), et la banque de légendes (81 862 plongements
    float16 + leurs notes) dans model/bank*.bin : empiler(), mappe() et corriger() refont predict.py, à changer ensemble. */
 const SR = 48000, N = 480000;
