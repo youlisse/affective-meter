@@ -1,0 +1,393 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Affective-CLAP — strip</title>
+<!-- La bande du device Max for Live : un jweb de 560 × 169, fond transparent (c'est le gris du device, donc du thème de Live).
+     Les réglages d'écoute et la tête sont des paramètres Live natifs, à droite de ce jweb.
+
+     Reçoit de la page Explore, via Max :
+       pts n sel x y rgb size vis …                     les points
+       ui name … | wave … | play t dur playing loop level pending | voices k lv … | head x y r | sync mode clock nudge
+          | mode view nn md | data id n | bank state done total name… | alive n loading… | error … | region lo hi (‰) | none
+       state …  (serveur)   theme id r g b a   drive 0|1
+     Renvoie à Max : ctl select i · listen X Y | off · seek f · toggle · loop · sync n · nudge ±ms · datacycle · mode umap|va|vap ·
+                     umapcycle nn|md · folder · latency ms · theme · open · reload.
+     Agencement (de haut en bas) : A vue + jeu · B lecture · C nom et temps · forme d'onde · D état · E dossier, tampon, fenêtre. -->
+<style>
+  :root{--fg:#b3b4bd;--ink:#e2e3e8;--dim:#8a8c99;--btn:#1c1e26;--line:rgba(255,255,255,.14);--acc:#e2e3e8;--onacc:#16171d}
+  html,body{margin:0;height:100%;background:transparent;overflow:hidden;font:11px/1.3 Helvetica,Arial,sans-serif;color:var(--dim);
+            user-select:none;-webkit-user-select:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  .btn{position:fixed;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:4px;
+       font:inherit;font-size:10.5px;font-weight:700;line-height:15px;padding:1px 9px;cursor:pointer;white-space:nowrap}
+  .btn:hover:not(:disabled){border-color:var(--fg)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn[aria-pressed="true"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+  .btn.soft{font-weight:400}
+  #nudge{font-family:ui-monospace,Menlo,monospace}
+  .btn.idle{opacity:.6}
+  .btn.sq{padding:1px 0;width:20px;text-align:center}
+  #bV0,#bV1,#bV2,#bNn,#bMd,#bData{padding:1px 7px}                    /* la ligne A est la plus chargée */
+  .txt{position:fixed;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:var(--dim)}
+  #status.warn,#status.err{color:var(--acc)}
+</style>
+<canvas id="c"></canvas>
+<!-- A -->
+<button class="btn" id="bV0" data-m="umap" title="Similarity: sounds that resemble each other sit close (UMAP)">UMAP</button>
+<button class="btn" id="bV1" data-m="va" title="Human ratings: where listeners placed each sound on valence / arousal">Human</button>
+<button class="btn" id="bV2" data-m="vap" title="Model prediction: where the model places each sound">Model</button>
+<button class="btn soft" id="bNn" title="UMAP n_neighbors — click for the next value">nn 15</button>
+<button class="btn soft" id="bMd" title="UMAP min_dist — click for the next value">md 0.1</button>
+<button class="btn" id="bData" title="Sound set — click for the next one">AAD test · 78</button>
+<!-- B -->
+<button class="btn" id="bPlay" disabled>Play</button>
+<button class="btn" id="bLoop" aria-pressed="false" title="Loop the selected sound">Loop</button>
+<button class="btn" id="bSync" aria-pressed="false" title="Start and loop on Live's beat — click to change the grid">Sync: off</button>
+<button class="btn sq" id="bNm" title="Start the sound 5 ms later">−</button>
+<div class="txt" id="nudge" style="font-size:10px">57 ms</div>
+<button class="btn sq" id="bNp" title="Start the sound 5 ms earlier">+</button>
+<!-- D / E -->
+<div class="txt" id="status">waiting for the page…</div>
+<button class="btn" id="bFolder" title="Choose a folder of sounds to add to My sounds">Add folder…</button>
+<button class="btn soft" id="bBuf" title="Audio buffer of the page → Live. Bigger = fewer crackles, more delay.">Buffer 43 ms</button>
+<button class="btn soft" id="bReload" title="Reload the page (after the server started)">reload</button>
+<button class="btn soft" id="bOpen" title="Open the full window">open window</button>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d'), $ = (i) => document.getElementById(i);
+const layer = document.createElement('canvas'), lg = layer.getContext('2d');   // les points, redessinés seulement quand ils changent
+const PAD = 10, R = 16;
+
+/* ── thème de Live ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+   Max envoie « theme <id> r g b a » (live.colors, 0..1) au chargement et à chaque changement. Le fond du jweb est transparent :
+   le gris du device est celui de Live. On ne règle que texte, boutons, accent — avec un garde-fou de contraste. */
+const TH = {};
+let ink = [226, 227, 232], dimc = [138, 140, 153], accc = [226, 227, 232];
+const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const css = (c, al = 1) => 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + al + ')';
+const col255 = (id) => TH[id] ? [TH[id][0] * 255, TH[id][1] * 255, TH[id][2] * 255] : null;
+function applyTheme() {
+  const surf = col255('surface_bg') || [66, 69, 82];
+  const dark = lum(surf) < 0.4;
+  let fg = col255('control_fg') || (dark ? [179, 180, 189] : [60, 60, 66]);
+  if (contrast(fg, surf) < 3) fg = dark ? [226, 227, 232] : [30, 30, 36];
+  ink = mixc(fg, dark ? [255, 255, 255] : [0, 0, 0], 0.35);
+  dimc = mixc(fg, surf, 0.35);
+  accc = ink;                                          // comme la page : pas de couleur dans l'interface, elle est réservée aux points
+  const btn = col255('control_bg') || (dark ? mixc(surf, [0, 0, 0], 0.4) : mixc(surf, [255, 255, 255], 0.5));
+  const r = document.documentElement.style;
+  r.setProperty('--fg', css(fg)); r.setProperty('--ink', css(ink)); r.setProperty('--dim', css(dimc));
+  r.setProperty('--btn', css(btn)); r.setProperty('--line', css(fg, 0.28));
+  r.setProperty('--acc', css(accc)); r.setProperty('--onacc', css(lum(accc) > 0.4 ? [22, 23, 29] : [250, 250, 250]));
+  draw();
+}
+function onTheme(id, r, g, b, a) { if (typeof id === 'string' && isFinite(+r + +g + +b)) { TH[id] = [+r, +g, +b, isFinite(+a) ? +a : 1]; clearTimeout(onTheme.t); onTheme.t = setTimeout(applyTheme, 30); } }
+
+/* ── état reçu de la page ───────────────────────────────────────────────────────────────────────────────────────────────── */
+let pts = null, snd = null, W = 0, H = 0, D = window.devicePixelRatio || 1, hover = -1, dirty = true;
+const LAT = [21.333, 42.667, 64];                       // tampon de jweb~ : minimum, 2×, 3× (le maximum de l'objet)
+let latMs = 42.667;                                     // celui du patch au chargement
+let viewMode = 'umap', nnV = '15', mdV = '0.1', dataId = 'add_test', dataN = 78;
+let driveOn = false, head = null;
+let syncMode = 0, clockOk = false, nudgeMs = 35;
+let rdrag = null;                                       // poignée de la forme d'onde en cours de glissement : { k, a, b } (fractions)
+let alive = { t: 0, n: 0, txt: '' }, err = { t: 0, txt: '' }, stateTxt = '', bank = { t: 0, txt: '' };
+const SYNC = ['off', 'beat', 'bar', '2 bars'];
+const DS_NAME = { add_test: 'AAD test', add_all: 'AAD full', emosoundscapes: 'Emo', bank: 'Mine' };      // courts : la ligne A est pleine
+const DS_FULL = { add_test: 'AAD test split (78 sounds)', add_all: 'AAD, all sounds (780)', emosoundscapes: 'EmoSoundscapes (1213)', bank: 'My sounds' };
+const voices = new Map();
+const send = (...a) => { try { window.max && window.max.outlet(...a); } catch (e) { /* hors Max */ } };
+const rgba = (rgb, a) => 'rgba(' + ((rgb >> 16) & 255) + ',' + ((rgb >> 8) & 255) + ',' + (rgb & 255) + ',' + a + ')';
+
+/* ── géométrie : la carte (carré à gauche) et la colonne de droite, en lignes ─────────────────────────────────────────────── */
+const ROW_A = 8, ROW_B = 36, ROW_C = 64, WAVE_Y = 80;           // y de départ de chaque ligne
+let RX = 173, WY = WAVE_Y, WH = 40;                             // colonne de droite : x ; forme d'onde : y et hauteur
+const side = () => Math.max(40, Math.min(H - 2 * PAD, W * 0.5));
+function layout() {
+  RX = Math.round(PAD + side() + 14); WY = WAVE_Y; WH = Math.max(24, H - WAVE_Y - 48);
+  const at = (id, x, y) => { const s = $(id).style; s.left = Math.round(x) + 'px'; s.top = Math.round(y) + 'px'; return x + $(id).offsetWidth; };
+  const R_ = W - PAD, rowE = H - 31, rowD = WY + WH + 4;
+  // A : vues, nn / md (UMAP seulement) ... jeu de sons à droite
+  let x = RX;
+  for (const id of ['bV0', 'bV1', 'bV2']) x = at(id, x, ROW_A) + 4;
+  const umap = viewMode === 'umap';
+  $('bNn').hidden = $('bMd').hidden = !umap;
+  if (umap) { x = at('bNn', x + 8, ROW_A) + 4; at('bMd', x, ROW_A); }
+  at('bData', R_ - $('bData').offsetWidth, ROW_A);
+  // B : lecture, boucle, calage (+ compensation quand le calage est actif)
+  x = at('bPlay', RX, ROW_B) + 4; x = at('bLoop', x, ROW_B) + 4; x = at('bSync', x, ROW_B) + 10;
+  const sy = syncMode > 0;
+  $('bNm').hidden = $('bNp').hidden = $('nudge').hidden = !sy;
+  if (sy) { x = at('bNm', x, ROW_B) + 5; $('nudge').style.left = x + 'px'; $('nudge').style.top = (ROW_B + 3) + 'px'; x += $('nudge').offsetWidth + 5; at('bNp', x, ROW_B); }
+  // D : ligne d'état sous la forme d'onde ; E : dossier, tampon à gauche, fenêtre à droite
+  const st = $('status').style; st.left = RX + 'px'; st.top = rowD + 'px'; st.maxWidth = (W - PAD - RX) + 'px';
+  x = at('bFolder', RX, rowE) + 5; at('bBuf', x, rowE);
+  x = at('bOpen', R_ - $('bOpen').offsetWidth, rowE); at('bReload', R_ - $('bOpen').offsetWidth - 5 - $('bReload').offsetWidth, rowE);
+}
+function fit() {
+  W = innerWidth; H = innerHeight;
+  c.width = layer.width = Math.round(W * D); c.height = layer.height = Math.round(H * D);
+  layout(); dirty = true; draw();
+}
+function tr() {                                      // le même repère pour dessiner, retrouver le point cliqué et envoyer « listen »
+  const s = side();
+  return { S: s / 1000, ox: PAD, oy: (H - s) / 2, r0: Math.max(1.4, s / 95) };
+}
+function nearest(px, py, maxd) {
+  if (!pts) return -1;
+  const { S, ox, oy } = tr(), d = pts.d; let best = -1, bd = maxd * maxd;
+  for (let i = 0; i < pts.n; i++) {
+    const o = 5 * i; if (d[o + 4] < 5) continue;       // un point filtré n'est pas cliquable
+    const dx = ox + d[o] * S - px, dy = oy + d[o + 1] * S - py, q = dx * dx + dy * dy;
+    if (q < bd) { bd = q; best = i; }
+  }
+  return best;
+}
+
+/* ── dessin ─────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+function paintPoints() {
+  lg.setTransform(D, 0, 0, D, 0, 0); lg.clearRect(0, 0, W, H);
+  if (!pts) return;
+  const { S, ox, oy, r0 } = tr(), n = pts.n, d = pts.d;
+  for (let i = 0; i < n; i++) {                        // lueur d'abord : jamais par-dessus un cœur voisin
+    const o = 5 * i, v = d[o + 4] / 100; if (v < 0.05) continue;
+    lg.fillStyle = rgba(d[o + 2], 0.12 * v); lg.beginPath();
+    lg.arc(ox + d[o] * S, oy + d[o + 1] * S, r0 * (d[o + 3] / 100) * 2.0, 0, 6.2832); lg.fill();
+  }
+  for (let i = 0; i < n; i++) {
+    const o = 5 * i, v = d[o + 4] / 100;
+    lg.fillStyle = rgba(d[o + 2], 0.25 + 0.75 * v); lg.beginPath();
+    lg.arc(ox + d[o] * S, oy + d[o + 1] * S, r0 * (d[o + 3] / 100), 0, 6.2832); lg.fill();
+  }
+}
+function drawMapCaption() {                          // quand la carte est vide, on dit pourquoi au lieu de laisser un trou
+  const s = side(), x = PAD, y = (H - s) / 2;
+  g.strokeStyle = css(dimc, 0.35); g.lineWidth = 1; g.setLineDash([3, 4]); g.strokeRect(x + 0.5, y + 0.5, s - 1, s - 1); g.setLineDash([]);
+  g.fillStyle = css(dimc); g.font = '10px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('no points yet', x + s / 2, y + s / 2);
+}
+function drawText() {
+  g.font = '10.5px Helvetica, Arial, sans-serif'; g.textBaseline = 'alphabetic';
+  const w = W - PAD - RX, ty = ROW_C + 9;
+  if (!snd || !snd.wave.length) {
+    g.fillStyle = css(dimc); g.textAlign = 'left';
+    g.fillText(driveOn ? 'X/Y drive on · hover does nothing, drag to override' : 'click a point to play · drag across the points to listen', RX, ty);
+    g.fillStyle = css(dimc, 0.35); g.fillRect(RX, WY + WH / 2, w, 1);          // une ligne de repos à la place de la forme d'onde
+    return;
+  }
+  const frac = snd.dur > 0 ? Math.min(1, snd.t / snd.dur) : 0;
+  const tm = snd.pending ? 'on the beat…' : snd.t.toFixed(1) + ' / ' + snd.dur.toFixed(1) + ' s';
+  g.fillStyle = snd.pending ? css(accc) : css(dimc); g.textAlign = 'right'; g.font = '10px ui-monospace, Menlo, monospace'; g.fillText(tm, W - PAD, ty);
+  let nm = snd.name; const room = w - g.measureText(tm).width - 12;
+  g.font = '10.5px Helvetica, Arial, sans-serif';
+  while (nm.length > 4 && g.measureText(nm).width > room) nm = nm.slice(0, -2);
+  if (nm !== snd.name) nm += '…';
+  g.fillStyle = css(ink); g.textAlign = 'left'; g.fillText(nm, RX, ty);
+  const n = snd.wave.length / 2, mid = WY + WH / 2, bw = w / n;
+  const ra = rdrag ? rdrag.a : snd.lo, rb = rdrag ? rdrag.b : snd.hi;               // bornes de lecture (fractions)
+  for (let i = 0; i < n; i++) {
+    const mn = snd.wave[2 * i] / 100, mx = snd.wave[2 * i + 1] / 100, inside = (i + 0.5) / n >= ra && (i + 0.5) / n <= rb;
+    g.fillStyle = (i / n) < frac ? css(ink, inside ? 1 : 0.25) : css(accc, inside ? 0.5 : 0.15);
+    g.fillRect(RX + i * bw, mid - mx * WH / 2, Math.max(1, bw - 0.6), Math.max(1.2, (mx - mn) * WH / 2));
+  }
+  g.fillStyle = css(accc); g.fillRect(RX + frac * w - 0.75, WY, 1.5, WH);         // tête de lecture
+  g.fillStyle = css(ink, 0.9);                                                      // poignées : un trait et une encoche en haut et en bas
+  for (const f of [ra, rb]) {
+    const x = Math.max(RX + 1.5, Math.min(RX + w - 1.5, RX + f * w));
+    g.fillRect(x - 0.75, WY, 1.5, WH); g.fillRect(x - 3, WY, 6, 4); g.fillRect(x - 3, WY + WH - 4, 6, 4);
+  }
+}
+let pending = false;
+function draw() {                                    // un dessin par image au plus ; rAF + minuterie : la première gagne (rAF peut ne pas tourner dans un jweb)
+  if (pending) return; pending = true;
+  const run = () => { if (!pending) return; pending = false; paint(); };
+  requestAnimationFrame(run); setTimeout(run, 50);
+}
+function paint() {
+  syncButtons();
+  if (dirty) { paintPoints(); dirty = false; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.drawImage(layer, 0, 0);
+  g.setTransform(D, 0, 0, D, 0, 0);
+  if (!pts) drawMapCaption();
+  if (pts) {
+    const { S, ox, oy, r0 } = tr(), n = pts.n, d = pts.d;
+    const at = (i) => [ox + d[5 * i] * S, oy + d[5 * i + 1] * S];
+    for (const [k, lv] of voices) {                    // les voix du nuage qui jouent rayonnent, comme dans la fenêtre
+      if (k >= n) continue;
+      const [x, y] = at(k);
+      g.fillStyle = css(accc, 0.1 + 0.28 * lv); g.beginPath(); g.arc(x, y, r0 * (2.6 + 3 * lv), 0, 6.2832); g.fill();
+      g.strokeStyle = css(ink, 0.3 + 0.5 * lv); g.lineWidth = 1; g.beginPath(); g.arc(x, y, r0 * (2.2 + 1.4 * lv), 0, 6.2832); g.stroke();
+    }
+    if (hover >= 0 && hover < n && hover !== pts.sel) {
+      const [x, y] = at(hover); g.strokeStyle = css(ink, 0.5); g.lineWidth = 1; g.beginPath(); g.arc(x, y, r0 * 2.4, 0, 6.2832); g.stroke();
+    }
+    if (pts.sel >= 0 && pts.sel < n) {                 // le point du son joué respire avec son niveau
+      const [x, y] = at(pts.sel), lv = snd && snd.playing ? snd.level / 100 : 0;
+      if (lv > 0.02) { g.fillStyle = css(accc, 0.12 + 0.3 * lv); g.beginPath(); g.arc(x, y, r0 * (3 + 5 * lv), 0, 6.2832); g.fill(); }
+      g.strokeStyle = css(ink, 0.95); g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r0 * (2.4 + 0.9 * lv), 0, 6.2832); g.stroke();
+    }
+    if (head) {                                        // la tête d'écoute, comme dans la fenêtre : un disque au rayon d'écoute, qui traîne
+      const hx = ox + head.x * S, hy = oy + head.y * S, hr = Math.max(6, Math.min(head.r * S, 90));
+      const au = g.createRadialGradient(hx, hy, 0, hx, hy, hr);
+      au.addColorStop(0, css(accc, 0.32)); au.addColorStop(1, css(accc, 0));
+      g.fillStyle = au; g.beginPath(); g.arc(hx, hy, hr, 0, 6.2832); g.fill();
+      g.strokeStyle = css(accc, 0.6); g.lineWidth = 1; g.beginPath(); g.arc(hx, hy, hr, 0, 6.2832); g.stroke();
+      g.fillStyle = css(ink, 0.95); g.beginPath(); g.arc(hx, hy, 2.2, 0, 6.2832); g.fill();
+    }
+    if (drag && drag.on) {                             // le curseur lui-même : un petit anneau (la tête, elle, le suit avec retard)
+      g.strokeStyle = css(ink, 0.6); g.lineWidth = 1; g.beginPath(); g.arc(drag.x, drag.y, 3.5, 0, 6.2832); g.stroke();
+    }
+  }
+  drawText();
+}
+
+/* ── textes des boutons ; si l'un change de largeur, on repose tout (une seule fois par dessin) ─────────────────────────────── */
+function statusLine() {                              // une seule ligne d'état, par ordre d'importance
+  const now = Date.now();
+  if (err.t && now - err.t < 30000) return ['err', 'page error: ' + err.txt];
+  if (bank.txt && now - bank.t < 8000) return ['', bank.txt];
+  if (!alive.t) return ['warn', 'waiting for the page… (reload if it stays)'];
+  if (now - alive.t > 4000) return ['warn', 'no signal from the page for ' + Math.round((now - alive.t) / 1000) + ' s — reload, or open the window'];
+  if (!pts) return ['', alive.txt || 'the page is running — no points yet'];
+  return ['', stateTxt];
+}
+function syncButtons() {
+  let moved = false;
+  const set = (id, t) => { const e = $(id); if (e.textContent !== t) { e.textContent = t; moved = true; } };
+  const p = $('bPlay');
+  p.disabled = !snd || !snd.wave.length;
+  set('bPlay', !snd ? 'Play' : snd.playing ? 'Pause' : (snd.t >= snd.dur - 0.05 && !snd.loop ? 'Replay' : 'Play'));
+  $('bLoop').setAttribute('aria-pressed', (snd ? snd.loop : false) ? 'true' : 'false');
+  set('bSync', 'Sync: ' + SYNC[syncMode] + (syncMode && !clockOk ? ' · Live stopped' : ''));
+  $('bSync').setAttribute('aria-pressed', syncMode > 0 ? 'true' : 'false'); $('bSync').classList.toggle('idle', syncMode > 0 && !clockOk);
+  set('nudge', Math.round(nudgeMs) + ' ms');
+  for (const id of ['bV0', 'bV1', 'bV2']) $(id).setAttribute('aria-pressed', $(id).dataset.m === viewMode ? 'true' : 'false');
+  set('bData', (DS_NAME[dataId] || dataId) + ' · ' + dataN);
+  $('bData').title = 'Sound set: ' + (DS_FULL[dataId] || dataId) + ' — click for the next one';
+  set('bNn', 'nn ' + nnV); set('bMd', 'md ' + mdV);
+  set('bBuf', 'Buffer ' + Math.round(latMs) + ' ms');
+  const [cls, txt] = statusLine(); set('status', txt); $('status').className = 'txt ' + cls;
+  if ($('bNn').hidden !== (viewMode !== 'umap') || $('bNm').hidden !== !(syncMode > 0)) moved = true;
+  if (moved) layout();
+}
+
+/* ── messages ───────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+function onPts(a) {
+  const n = a[0] | 0;
+  if (!(n > 0) || a.length < 2 + 5 * n) return;
+  pts = { n, sel: a[1] | 0, d: a.slice(2) };
+  dirty = true; draw();
+}
+function onUi(kind, ...a) {
+  if (kind === 'none') snd = null;
+  else if (kind === 'voices') { voices.clear(); for (let i = 0; i + 1 < a.length; i += 2) voices.set(+a[i], (+a[i + 1]) / 100); }
+  else if (kind === 'name') snd = { name: a.join(' '), wave: [], t: 0, dur: 0, playing: false, loop: snd ? snd.loop : false, level: 0, lo: 0, hi: 1 };
+  else if (snd && kind === 'region') { snd.lo = (+a[0] || 0) / 1000; snd.hi = a.length > 1 ? (+a[1]) / 1000 : 1; }
+  else if (snd && kind === 'wave') snd.wave = a.map(Number);
+  else if (kind === 'alive') alive = { t: Date.now(), n: +a[0] || 0, txt: a.slice(1).join(' ') };
+  else if (kind === 'error') err = { t: Date.now(), txt: a.join(' ').slice(0, 90) };
+  else if (kind === 'bank') {
+    const [st, done, total, ...nm] = a;
+    bank = { t: Date.now(), txt: st === 'loading' ? (total ? 'loading ' + done + ' / ' + total + '…' : 'opening the folder…')
+      : st === 'ok' ? nm.join(' ') + ' · ' + done + ' sounds added' : (nm.join(' ') || 'could not load the folder') };
+  }
+  else if (kind === 'data') { dataId = String(a[0]); dataN = +a[1] || 0; }
+  else if (kind === 'mode') { viewMode = a[0]; nnV = String(a[1]); mdV = String(a[2]); }
+  else if (kind === 'head') head = a[0] === 'off' ? null : { x: +a[0], y: +a[1], r: +a[2] };
+  else if (kind === 'sync') { syncMode = Math.max(0, Math.min(3, +a[0] | 0)); clockOk = !!+a[1]; if (a.length > 2) nudgeMs = +a[2] || 0; }
+  else if (snd && kind === 'play') { snd.t = +a[0]; snd.dur = +a[1]; snd.playing = !!+a[2]; snd.loop = !!+a[3]; snd.level = +a[4] || 0; snd.pending = !!+a[5]; }
+  draw();
+}
+function onState(...a) { stateTxt = 'server: ' + a.join(' '); draw(); }
+if (window.max && window.max.bindInlet) {
+  const bind = (n, f) => { try { window.max.bindInlet(n, f); } catch (e) { err = { t: Date.now(), txt: 'bind ' + n }; } };
+  bind('pts', (...a) => onPts(a));
+  bind('ui', (...a) => onUi(...a));
+  bind('state', (...a) => onState(...a));
+  bind('theme', onTheme);
+  bind('drive', (v) => { driveOn = !!+v; draw(); });
+}
+window.__onPts = onPts; window.__onUi = onUi; window.__onState = onState;        // pour les tests hors Max
+addEventListener('error', (e) => { err = { t: Date.now(), txt: String(e.message || 'script error').slice(0, 80) }; draw(); });
+
+/* ── boutons ────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+$('bOpen').onclick = () => send('open');
+$('bReload').onclick = () => send('reload');
+$('bPlay').onclick = () => send('ctl', 'toggle');
+$('bLoop').onclick = () => send('ctl', 'loop');
+$('bFolder').onclick = () => send('ctl', 'folder');
+for (const id of ['bV0', 'bV1', 'bV2']) $(id).onclick = () => { viewMode = $(id).dataset.m; send('ctl', 'mode', viewMode); draw(); };
+$('bData').onclick = () => send('ctl', 'datacycle');
+$('bNn').onclick = () => send('ctl', 'umapcycle', 'nn');
+$('bMd').onclick = () => send('ctl', 'umapcycle', 'md');
+$('bBuf').onclick = () => {                          // plus de tampon = moins de craquements, plus de retard : le calage suit (± delta)
+  const i = LAT.findIndex((v) => Math.abs(v - latMs) < 1), nx = LAT[(i + 1) % LAT.length];
+  send('ctl', 'latency', nx); send('ctl', 'nudge', Math.round(nx - latMs));
+  latMs = nx; try { localStorage.setItem('p8.buf', String(nx)); } catch (e) { /* */ } draw();
+};
+$('bNm').onclick = () => send('ctl', 'nudge', -5);
+$('bNp').onclick = () => send('ctl', 'nudge', 5);
+$('bSync').onclick = () => { syncMode = (syncMode + 1) % 4; send('ctl', 'sync', syncMode); draw(); };
+
+/* ── carte : clic = sélectionner · glisser = écouter · forme d'onde : clic = position ───────────────────────────────────────── */
+let drag = null, hb = 0;
+const toMini = (x, y) => { const { S, ox, oy } = tr(); return [Math.max(-200, Math.min(1200, Math.round((x - ox) / S))), Math.max(-200, Math.min(1200, Math.round((y - oy) / S)))]; };
+const sendListen = () => { if (drag) send('ctl', 'listen', ...toMini(drag.x, drag.y)); };
+c.addEventListener('pointerdown', (e) => {
+  if (e.clientX >= RX - 8) {                         // colonne de droite : la forme d'onde déplace la lecture, ses poignées posent les bornes
+    if (snd && snd.wave.length && e.clientY >= WY - 4 && e.clientY <= WY + WH + 4) {
+      const w = W - PAD - RX, da = Math.abs(e.clientX - (RX + snd.lo * w)), db = Math.abs(e.clientX - (RX + snd.hi * w));
+      if (Math.min(da, db) <= 7) {                   // une poignée : on la glisse ; ailleurs : un simple clic cherche
+        rdrag = { k: da <= db ? 0 : 1, a: snd.lo, b: snd.hi }; c.setPointerCapture(e.pointerId); draw(); return;
+      }
+      send('ctl', 'seek', Math.max(0, Math.min(0.999, (e.clientX - RX) / w)));
+    }
+    return;
+  }
+  c.setPointerCapture(e.pointerId);
+  drag = { x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, on: false };
+});
+c.addEventListener('pointermove', (e) => {
+  if (rdrag) {
+    const f = Math.max(0, Math.min(1, (e.clientX - RX) / (W - PAD - RX))), gap = snd && snd.dur > 0 ? Math.min(0.1, snd.dur / 2) / snd.dur : 0.02;
+    if (rdrag.k === 0) rdrag.a = Math.min(f, rdrag.b - gap); else rdrag.b = Math.max(f, rdrag.a + gap);
+    draw(); return;
+  }
+  if (drag) {
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (!drag.on && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 4) {
+      drag.on = true; sendListen();
+      hb = setInterval(sendListen, 180);             // la page s'arrête sans nouvelles : on répète la position même à l'arrêt
+    } else if (drag.on) sendListen();
+    draw(); return;
+  }
+  const inCol = e.clientX >= RX - 8, i = inCol ? -1 : nearest(e.clientX, e.clientY, R);
+  const onWave = inCol && snd && snd.wave.length && e.clientY >= WY - 4 && e.clientY <= WY + WH + 4, ww = W - PAD - RX;
+  const onHandle = onWave && Math.min(Math.abs(e.clientX - (RX + snd.lo * ww)), Math.abs(e.clientX - (RX + snd.hi * ww))) <= 7;
+  c.style.cursor = onHandle ? 'ew-resize' : inCol ? (onWave ? 'pointer' : 'default') : (i >= 0 ? 'pointer' : 'default');
+  if (i !== hover) { hover = i; draw(); }
+});
+const endDrag = () => {
+  if (rdrag) {                                       // bornes posées : la page les applique, puis les redit (`ui region`)
+    const { a, b } = rdrag; rdrag = null;
+    if (snd) { snd.lo = a; snd.hi = b; }
+    send('ctl', 'region', Math.round(a * 1000), Math.round(b * 1000)); draw(); return;
+  }
+  if (!drag) return;
+  clearInterval(hb);
+  if (drag.on) send('ctl', 'listen', 'off');
+  else if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) <= 4) { const i = nearest(drag.x0, drag.y0, R); if (i >= 0) send('ctl', 'select', i); }   // un vrai clic
+  drag = null; draw();
+};
+c.addEventListener('pointerup', endDrag);
+c.addEventListener('pointercancel', endDrag);
+c.addEventListener('dblclick', (e) => {              // double-clic sur la forme d'onde : tout le son
+  if (snd && snd.wave.length && e.clientX >= RX - 8 && e.clientY >= WY - 4 && e.clientY <= WY + WH + 4) { snd.lo = 0; snd.hi = 1; send('ctl', 'region', 0, 1000); draw(); }
+});
+c.addEventListener('mouseleave', () => { if (hover >= 0 && !drag) { hover = -1; draw(); } });
+addEventListener('resize', fit);
+setInterval(draw, 1000);                             // l'état (« plus de signal depuis N s ») se rafraîchit même sans message
+fit();
+send('ctl', 'theme');                                // la page est prête : Max renvoie les couleurs du thème de Live
+try { const v = +localStorage.getItem('p8.buf'); if (LAT.some((x) => Math.abs(x - v) < 1) && Math.abs(v - latMs) > 1) { latMs = v; send('ctl', 'latency', v); } } catch (e) { /* */ }
+</script>

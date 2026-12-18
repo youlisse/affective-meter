@@ -1,0 +1,30 @@
+Weights used by predict.py and where they come from
+=====================================================
+
+None of these models is stored in this repository: install.command downloads each one from its publisher.
+
+clap_unfused, larger_clap_general, larger_clap_music_and_speech
+    LAION-CLAP, Apache-2.0: Hugging Face laion/clap-htsat-unfused, laion/larger_clap_general,
+    laion/larger_clap_music_and_speech (get_models.py; only the audio encoder is kept).
+
+eat
+    EAT-base, epoch 30, fine-tuned on AudioSet: Hugging Face worstchan/EAT-base_epoch30_finetune_AS2M, MIT
+    (get_models.py downloads the weights). Its code is in eat/ (MIT, see eat/LICENSE).
+
+m2d
+    M2D and M2D-CLAP (NTT) are distributed under NTT's "Software License Agreement for Evaluation"
+    (non-commercial evaluation only, no redistribution to third parties):
+    https://github.com/nttcslab/m2d/blob/master/LICENSE.pdf
+    So they must come from NTT (a fork or a copy of them would not be allowed either).
+    Run `bash get_m2d.sh` (it downloads from NTT's own release page after you accept the licence), or download them yourself and put them here:
+
+    modeles/m2d/m2d_vit_base-80x1001p16x16-221006-mr7_as_46ab246d/weights_ep69it3124-0.47929.pth
+        zip: https://github.com/nttcslab/m2d/releases/download/v0.3.0/m2d_vit_base-80x1001p16x16-221006-mr7_as_46ab246d.zip
+    modeles/m2d/m2d_clap_vit_base-80x1001p16x16-240128_AS-FT_enconly/weights_ep67it3124-0.48558.pth
+        zip: https://github.com/nttcslab/m2d/releases/download/v0.3.0/m2d_clap_vit_base-80x1001p16x16-240128_AS-FT_enconly.zip
+    modeles/m2d/portable_m2d.py
+        https://raw.githubusercontent.com/nttcslab/m2d/master/examples/portable_m2d.py
+
+fusion.npz  (one level up; stored as fusion.npz.part0 and .part1, glued by predict.py)
+    Affective Meter itself: the 8 ridge regressions fitted on the 702 development sounds of the Affective Audio Dataset
+    (their features, not their audio), the stacking weights and the edge-correction parameters.

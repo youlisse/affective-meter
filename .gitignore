@@ -1,0 +1,42 @@
+# Docs: the only Markdown file published is the root README
+*.md
+!/README.md
+
+# Mac / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# The online page lives on the gh-pages branch (site/ has its own git repo)
+/site/
+
+# Audio sets (BBC AAD is not redistributable; ~1.1 GB), their predicted points (embeddings.json: needs the sets) and test output
+/web/embeddings_viewer/datasets/
+/web/embeddings_viewer/embeddings.json
+/web/qa_out/
+
+# The Max patches are not distributed: the whole folder stays local
+/max/
+
+# Old models, no longer used
+/web/clem_app/checkpoints_p2/
+/web/clem_app/checkpoints_p15/
+/web/embeddings_viewer/embeddings_anciens_modeles.json
+
+# Weights of the previous light model (third-party CLAP copy), no longer used by predict.py
+/affective_prediction/clap_audio/
+
+# Contains the path of the folder it was generated in: generate it with max-for-live/make_amxd.py
+*.amxd
+
+# export du système de l'article (1,7 Go) : le zip reste local
+/export_fusion/
+# Aucun modèle d'un tiers dans le dépôt : install.command les télécharge chez leurs éditeurs (voir modeles/LICENCES.txt)
+/affective_prediction/modeles/clap_unfused/
+/affective_prediction/modeles/larger_clap_general/
+/affective_prediction/modeles/larger_clap_music_and_speech/
+/affective_prediction/modeles/eat/model.safetensors
+/affective_prediction/modeles/m2d/
+/affective_prediction/modeles/.dl-*/
+# fusion.npz (nos régressions) dépasse 100 Mo : suivi en 2 morceaux, recollés par predict.py
+/affective_prediction/fusion.npz

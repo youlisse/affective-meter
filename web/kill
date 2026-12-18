@@ -1,0 +1,41 @@
+#!/bin/bash
+# kill — arrête Affective-CLAP (un seul serveur, port 8010 par défaut).
+#
+# Ne tue QUE le processus dont la ligne de commande est bien celle de ce serveur : server_local.py, ou le
+# http.server du mode « visualiseur seul ». Un autre programme sur le même port est signalé et laissé tranquille
+# (le 7861, par exemple, appartient à un autre outil sur cette machine : il n'est jamais visé).
+#
+# Usage : ./kill            arrête le serveur (PORT, 8010 par défaut)
+#         ./kill 8110       arrête seulement celui-là        (ou : PORT=8110 ./kill)
+set -o pipefail
+
+PORT="${PORT:-8010}"
+ports=("$@")
+if [ ${#ports[@]} -eq 0 ]; then
+  ports=("$PORT")
+fi
+
+stopped=0
+for port in "${ports[@]}"; do
+  case "$port" in ''|*[!0-9]*) echo "• « $port » n'est pas un port — ignoré"; continue;; esac
+
+  pids="$(lsof -tiTCP:"$port" -sTCP:LISTEN 2>/dev/null)"
+  if [ -z "$pids" ]; then echo "• $port : rien n'écoute"; continue; fi
+
+  for pid in $pids; do
+    cmd="$(ps -o command= -p "$pid" 2>/dev/null)"
+    case "$cmd" in
+      *server_local.py*|*"http.server $port"*)
+        kill "$pid" 2>/dev/null
+        for _ in $(seq 1 20); do kill -0 "$pid" 2>/dev/null || break; sleep 0.25; done
+        if kill -0 "$pid" 2>/dev/null; then kill -9 "$pid" 2>/dev/null; echo "✓ $port : arrêté (forcé, pid $pid)"
+        else echo "✓ $port : arrêté (pid $pid)"; fi
+        stopped=$((stopped + 1))
+        ;;
+      *) echo "• $port : occupé par un autre programme — laissé tel quel (pid $pid : $(echo "$cmd" | cut -c1-90))" ;;
+    esac
+  done
+done
+
+[ $stopped -eq 0 ] && echo "(rien à arrêter)"
+exit 0

@@ -1,0 +1,781 @@
+aad_sound_id,role,cv_fold,valence,arousal,description
+1,train,2,0.1656,-0.3070,Tree creaking in strong wind.
+2,train,4,0.1230,0.1896,Swan Geese calls.
+3,train,0,-0.1430,0.5210,"Rally Car Racing, cars taking a 'chicane' double turn. (Could use cars separately.)"
+4,train,3,-0.6064,0.4190,Sound of radar echoes from the Moon.
+5,train,4,-0.2134,0.0516,Scythe used.
+6,train,0,-0.5360,0.3650,Door creaking.
+7,train,2,-0.6174,0.6066,"Electronic Alarm, urgent."
+8,train,3,0.1210,-0.0930,"Autoclave steriliser, operating with sound of water in steriliser and spraying. (Close perspective)"
+9,train,0,-0.2544,0.1890,"Ten Pin Bowling, machinery room, quiet tick over of machines, two distant games in progress."
+11,train,2,-0.2980,0.1800,Open fireplace. Raking out.
+12,train,2,0.3226,-0.0984,Heavy rain in yard (with gully noise).
+13,train,0,-0.0600,0.1170,"Bath, using back brush."
+15,train,4,-0.2296,-0.0784,"Moving cases in a warehouse, fairly noisy without speech."
+16,train,1,-0.1194,0.4650,"Brands Hatch, Formula Two cars racing down the straight."
+19,train,2,0.0626,-0.2838,Deep roar. (Specially created electronic sound.)
+20,train,2,-0.2422,0.4176,"Paddle Steamer, hooter sounded."
+21,train,1,-0.1334,-0.0614,Mechanism
+23,train,0,-0.3184,-0.0226,Small domestic kitchen.
+24,train,2,-0.5038,0.4810,An electronic metal detector operating.
+25,train,1,-0.5842,0.5410,"Burmese cat hisses twice, and then long cry of anger."
+27,train,3,0.0260,-0.3108,Deep rumble. (Specially created electronic sound.)
+28,train,3,-0.2562,-0.0888,"Platoon left turns on parade ground, without spoken command. (Recorded at Royal Military Academy, Sandhurst.) (NB Platoon = 24 men.)"
+29,train,2,0.3528,0.1152,"Wheatear singing, with Sheep, Cuckoo & Willow Warbler in background."
+30,train,0,-0.4094,0.2222,An electric shaver switched off.
+31,train,0,-0.4678,0.1456,A flit spray operated. (Fly spray)
+32,train,0,0.2472,0.2332,Thrashing in water in swimming pool.
+33,train,4,-0.0432,0.0914,"Wildebeest, several grazing & grunting, with birds & insects in background."
+34,train,3,0.1512,0.3486,"Particle beaming device, run up, fades. (Futuristic Spot Effect.)"
+35,train,3,0.0928,-0.1304,Water: Weir in full flood
+36,train,0,0.1548,0.3196,Big Ben recorded in 1969. 11
+37,train,0,-0.8034,0.5484,Seven metal squeaks.
+38,train,0,-0.1412,-0.2680,"London Underground, train arrives & departs. (In tunnel.)"
+39,train,0,-0.2042,0.5338,"Pack of Malamute Alaskan Huskies howling, exterior. (Pack of 18 dogs.)"
+40,train,4,0.0410,0.4964,Peacocks - several birds calling at night.
+41,train,0,0.0788,0.1708,16ft speedboat (40hp outboard) - passing.
+42,train,3,0.0096,-0.1442,"Brewery, Jacobs ladder, with occasional distant voices."
+43,train,1,-0.1390,0.2738,Street battle in Saigon. Light and medium fire.
+44,train,0,-0.1162,-0.0874,"Small country town, high street."
+45,train,1,-0.0510,-0.0394,Barrels rolling over cobbles.
+46,train,1,0.2040,-0.0114,Driving rain on window. (Interior acoustic.)
+47,train,0,0.0014,0.2378,Hacking massage.
+48,train,4,-0.1100,0.1396,"Horsedrawn Heavy Cart: One horse pulling, constant run."
+49,train,0,-0.0384,0.2804,Rat squeaking. (Technical note: for use at low level.)
+51,train,1,0.0016,0.4270,"Chimpanzees, close up calls."
+52,train,1,-0.2144,-0.0006,"Junior type vacuum cleaner, stopping on carpet."
+53,train,1,-0.0624,-0.1404,"Foghorn:  Compressed air siren with double horn, with light seawash and terns"
+54,train,3,-0.2368,0.2400,Atmosphere in chicken house.
+55,train,3,-0.3396,0.5344,"Electronic game, Space Invaders. (NB track is mono.)"
+56,train,2,-0.2820,0.0380,"Dredger operating, close perspective recording."
+58,train,0,-0.5132,0.4742,"German ambulance arrives, activity, departs with martinhorn."
+59,train,3,-0.3862,0.2722,"File, metal."
+60,train,0,0.0452,-0.0462,"Electric Typewriter: Close Perspective, fast typing."
+61,train,0,-0.1452,0.1456,"Pool Game: Money inserted, table set up."
+62,train,1,-0.1550,0.1392,Vacuum cleaner (cylinder type) - in use (distant).
+63,train,0,-0.7516,0.3174,Seven metal squeaks.
+64,train,3,-0.0846,-0.1516,Electronic motor hum. (Futuristic Spot Effect.)
+65,train,4,-0.3796,0.3068,"Container Ship, exterior, single horn blast from container ship."
+66,train,2,0.0042,0.2246,Jackpot won on Slot Machine.
+67,train,4,-0.1888,0.0280,"Dentists, high-speed drill operates with pauses & general surgery atmosphere."
+68,train,1,-0.3592,0.1178,"Skiing: Cross country, manoeuvres, start and stop, close perspective of skis on snow"
+69,train,3,0.1956,0.1952,Water running into a large drain.
+70,train,1,0.4910,0.3626,"Royal Albert Hall: Applause, at 47"" tuning strings, at 1'23"" applause."
+71,train,3,-0.5426,0.2412,Sharp hum. (Specially created electronic sound.)
+72,train,4,0.0174,0.0370,"Volkswagon Golf GL - keys, start up, belt up, city drive."
+73,train,2,0.0076,0.1612,Thumping massage.
+75,train,4,-0.1774,0.1648,Ice: Hacking ice with an ice axe
+77,train,3,-0.1120,0.2442,The End. (Legends Spot Effect.)
+78,train,2,-0.2536,0.0562,Mining with pick.
+79,train,4,0.6570,0.2030,"Birds at watering hole, Madumbalai National Park, Tamil Nadu, late afternoon with mynahs, barbets, parakeets, bulbuls and crickets"
+80,train,1,-0.2358,0.2570,A windscreen wiper operating.
+81,train,4,0.0284,0.2276,Molten gold poured into water.
+82,train,0,-0.2898,-0.0256,"Monks sit down, silence bell rung, meal commences - 1984 (7M1,reprocessed)"
+83,train,1,-0.2056,0.2336,"Large, busy, vehicle repair shop."
+84,train,1,-0.3074,0.2720,"Sheet metal engineering, auto hacksaw cutting through sheet metal."
+85,train,3,-0.1774,0.0422,Two milk bottles placed on step.
+86,train,3,-0.2062,0.1312,"Gas Stove, one ring lit, burns, turned off."
+87,train,4,-0.0800,0.2938,"Fast footsteps down stone stairs, 1 man departing."
+89,train,1,-0.2308,0.3708,"Slow tuning between 8-9 Mhz, with morse teletype atmosphere"
+90,train,3,-0.2216,0.1144,Girls in gymnasium jumping over obstacles in pairs. (Some indistinct speech)
+91,train,0,-0.2538,0.5130,Stuka dive bombers. (World War II German Bombers)
+92,train,3,-0.2348,0.1494,Tyre inflated.
+94,train,2,-0.1242,-0.0076,"Washing Machine: Hotpoint Twintub, Domestic, worn out model c. 1966."
+95,train,0,-0.0520,-0.0500,"Lift: Old-Fashioned, Descends, stops at 4 floors, gates open & close."
+96,train,3,0.0106,-0.1754,Victoria Falls actuality.
+97,train,2,0.3550,0.3030,"Person swimming, breast stroke."
+98,train,0,-0.0018,-0.0826,"Cars: Porsche 924, 1984cc, 1979 model. Interior, electrically operated windows"
+99,train,3,-0.2474,0.0580,Man crawling away through a 30ft drainpipe in a cave.
+100,train,4,0.4676,0.1976,"Swallow, song, with farmyard background."
+101,train,0,0.1150,-0.0484,"Thames Wooden Sailing Barge: Passing bell buoy, recorded on board S.B. Pudge, May 1985"
+102,train,3,-0.1892,0.1630,"Pressure hose, cleaning yard."
+103,train,0,0.6486,0.1540,"Robin singing, with distant Sheep."
+104,train,3,-0.1982,0.1280,"Close perspective recording of girders being welded. (Construction of London Bridge, 1969)"
+105,train,3,-0.3158,0.1892,"A heavy object dragged through ice and snow (2J1, reprocessed)"
+106,train,4,0.0416,-0.0144,"Steam Train: Maunsell Q class 541 0-6-0 Loco 1938, pre 1940 rolling stock, 1st class compartment, window open, pulling hard up hill, coasting, pulling into station."
+107,train,4,-0.3260,0.1256,"Clyde crane, motor room. (Crane's maxium load 8 tons.)"
+108,train,4,0.0366,0.3716,"Le Mans, cars entering Mulsanne Corner."
+109,train,2,-0.4550,0.3576,Descending siren. (Futuristic Spot Effect.)
+110,train,3,-0.1928,0.1706,Raking coffee beans to remove husks.
+111,train,4,-0.2584,0.0880,"Sony mobile (Vodaphone) - switched on, dial 10 digit number."
+112,train,4,0.1542,0.1242,River - midday
+113,train,2,-0.5038,0.4242,"Arc welding machine, switch on, strike arc 2nd attempt, weld off."
+114,train,1,-0.1970,0.1876,Sliding wooden barn door. Closed indoor.
+115,train,2,-0.4592,0.2906,Television sound interference caused by car revving engine.
+116,train,1,0.3808,0.1592,"Reedwarbler, song of unmated male with very distant cows. (Recorded approx. 1900 hrs.)"
+117,train,0,-0.2090,-0.2188,White noise filtered to simulate wind at constant pitch. Wind 2 (3 tones up from Wind 1)
+118,train,3,-0.5026,0.1070,Timber creaking.
+119,train,2,-0.1850,0.2434,Colliding ships. (Comedy Spot Effect.)
+120,train,4,-0.3226,0.4054,"Slow tuning between 8-9 Mhz, with morse teletype atmosphere"
+121,train,4,-0.2482,0.3960,Calculator operating. (Computer atmosphere.)
+122,train,2,-0.0424,0.1122,"Roar, with tinkles over. (Specially created electronic sound.)"
+123,train,0,-0.1184,-0.0164,"Fire hoses playing, general atmosphere & activity."
+124,train,0,-0.1258,0.1644,"London Underground, train arrives & departs. (In tunnel.)"
+125,train,1,0.2034,-0.1308,Pigeons cooing. (Close perspective recording.)
+126,train,2,-0.4848,0.3326,"Shovelling tins - 1967 (7B, reprocessed)"
+127,train,3,-0.0108,-0.2176,"Cars: Vintage motor car Citroen 5cv van, 1924. Interior, 1st gear to 2nd gear"
+128,train,2,0.6654,-0.1376,"Woodland Edge: Early morning, June, thrushes, willow warblers predominate, occasional crow."
+129,train,3,-0.2266,-0.2042,"Motor Van: Seatbelt Unfastened, interior, (Ford Anglia 105E, 1963 model, 997cc)."
+130,train,4,-0.5044,0.4288,"Card sorter operating, occasional pause."
+131,train,1,-0.5532,0.5136,Sharp hum. (Specially created electronic sound.)
+132,train,0,0.0956,-0.0394,"Household: Shower, washing under it."
+133,train,1,-0.3298,0.0868,"Burgett ABC receiver, 1850."
+134,train,0,-0.4614,0.4966,"Chacma Baboons, male chasing another, with background."
+136,train,0,-0.2814,0.4196,Single projectile approach and ricochet. (Specially created effect)
+137,train,1,-0.3040,0.3226,"Hacksaw, small piece of Formica."
+139,train,2,-0.1160,-0.3180,Metronome ticking at 40 beats per minute.
+140,train,2,-0.0326,-0.0430,"Freight Train passing with siren. (British Rail London Midland Region train, 25kV Pantograph system.)"
+141,train,0,0.4490,-0.1450,"Water: Under bridge, atmosphere, Canal"
+142,train,0,-0.1404,-0.2490,Tractor: With Mechanical Hedge Trimmer.
+143,train,0,-0.3158,0.2010,"Bath, using back brush."
+144,train,4,-0.0732,-0.1244,Gentle pulsations. (Specially created electronic sound.)
+146,train,0,0.0848,0.1336,"Cave, interior. (Recorded at Witches Kitchen, Wookey Hole.)"
+147,train,3,0.2658,-0.1030,Close perspective sound of water lapping.
+148,train,3,-0.3942,0.3492,"Milk carrier arrives at dairy, full bottles unloaded using fork lift trucks."
+149,train,0,0.1752,0.0532,Explosions: Petrol ignites & burns
+151,train,0,-0.3868,0.2322,"Interior, false start, start, revving and manoeuvring, switch off. (Bedford light van.)"
+152,train,1,-0.0130,-0.4270,"Dartford tunnel, empty tunnel atmosphere, rumble of distant traffic."
+153,train,1,-0.1596,0.0176,"Boxes on a roller conveyor belt moving from L-R, with occasional speech (rec. Covent Garden market) - 1973 (1M2,reprocessed))"
+154,train,4,-0.1430,-0.0790,Small domestic kitchen.
+155,train,2,0.0586,0.0114,"Thermal baths, ""Thermal Hotel"", St Margarets Island, with splashes, some indistinct speech, hum from heater"
+156,train,4,-0.1664,0.4006,Single Crash. (Futuristic Spot Effect.)
+157,train,1,-0.3336,0.1820,Tool box opened.
+158,train,1,-0.1856,0.1772,Dog lapping water. (Breed unknown.)
+159,train,3,-0.1726,0.0190,"German U-Boat, one torpedo fired. (Recorded in torpedo room.)"
+160,train,2,-0.1414,0.0140,Match being struck.
+161,train,0,-0.3084,0.2090,Opening a can by hand.
+162,train,2,0.2080,0.3206,"Buzzard, two adults calling, song thrush, woodpigeon, wren and jackdaw in background."
+163,train,3,-0.6114,0.5580,"Hospital Equipment: Pulse monitor activity, fast & stop, activity & traffic"
+165,train,3,-0.6480,0.3966,Diesel trains shunting.
+166,train,4,-0.1444,-0.0770,"Boeing 747 'Jumbo Jet', interior, taxi to take-off, undercarriage raised at 2'50"", indicator board gong, aircraft climbs. (Long-range airliner, 4 jet engines.)"
+167,train,1,-0.0922,0.4830,Peacocks - several birds calling at night.
+169,train,4,-0.3454,0.3190,Knife being sharpened on step.
+170,train,1,-0.0976,0.0600,Tyre let down slowly.
+171,train,0,-0.0156,0.3424,Skipping
+172,train,2,-0.1116,0.3948,"Le Mans, cars entering Mulsanne Corner."
+173,train,3,-0.1878,0.4946,"Zebra, close up calls from single animal, with background."
+174,train,0,-0.2508,-0.0932,Grandfather clock (1680) - ticking
+175,train,4,0.6940,-0.0980,"Nightingale, night calls."
+176,train,0,0.5840,-0.2952,"Water: River cascading over rocks, close perspective"
+177,train,0,-0.2908,-0.1736,Sunbed.
+178,train,0,-0.8248,0.5858,"Metal sign swinging, with some squeaks."
+179,train,4,-0.0424,-0.2820,Pigeons cooing. (Close perspective recording.)
+180,train,1,0.3440,-0.0924,"Atmosphere: Open Field, Afternoon, distant church clock striking 4, distant traffic, birdsong."
+181,train,1,0.1692,-0.1874,Sound of an African Scops Owl.
+182,train,1,0.0190,-0.2854,Victoria Falls. (Zambia/Zimbabwe.)
+183,train,4,0.2658,0.2214,"Wind in wattle trees - wattle track, Tiritiri Matangi Island (NZ)"
+184,train,1,-0.3776,0.0410,"Launderette, dryer door closed, sixpence in slot, 'high-dry' cycle, door opened."
+185,train,3,-0.6102,0.4186,"Slow whipping, interior. (Specially created effect.)"
+186,train,3,-0.1094,0.5500,Single cock crow.
+187,train,1,-0.0356,0.2922,Pigeons actuality.
+188,train,4,-0.2122,0.0102,Blackpool Tram crossing points.
+189,train,1,-0.2054,0.2858,"Rally Car Racing, cars taking a 'chicane' double turn. (Could use cars separately.)"
+190,train,1,-0.6882,0.3274,"Slow tuning between 8-9 Mhz, with morse teletype atmosphere"
+192,train,0,-0.3922,0.1444,Wood crushed.
+194,train,1,-0.3620,0.3034,One typewriter being used.
+195,train,4,0.1444,-0.0404,Gusty wind in bushes.
+196,train,3,0.2024,0.1292,"One horse at walk on tarmac, recorded from rider's perspective, lots of creaking from saddle, horse stops & fidgets at end of track, with wind noise & some fabric noise from rider."
+197,train,4,0.2092,-0.1380,"Heavy rain, torrential."
+198,train,4,-0.6268,0.4210,Oily massage.
+199,train,1,-0.4044,0.2864,Traffic with continuous hooters (Old Town Cairo).
+200,train,1,-0.3458,0.1760,Domestic alarm clock ticking.
+201,train,0,-0.1258,0.2970,"County rugby match, whistle."
+202,train,2,-0.2918,-0.0020,"Rural England, village pond with frogs, very distant traffic."
+203,train,1,-0.0314,0.2052,"Class Three Machine (supermarket) - resetting machine - 1969 (23Z,reprocessed)"
+204,train,0,-0.4902,0.3464,"Middle White Pigs, interior, approx 100 pigs feeding very noisily."
+205,train,0,-0.0922,0.0840,"Exterior, sails rotating in wind."
+206,train,0,-0.0912,-0.0386,"Cars: 1972 B.M.C. Mini, 1000cc engine. Exterior, slow approach and stop"
+207,train,3,-0.3518,0.0404,"Gunfire & Guns: A .303 rifle, operating the bolt ."
+208,train,2,0.2830,-0.0774,"Weather: Heavy rain, dripping water, recorded under a perspex roof."
+209,train,1,-0.2830,0.1092,"Bicycle pedalling and freewheeling. (Straight handle barred model, c. 1936.)"
+210,train,4,-0.0288,-0.0708,Canned drink opened
+211,train,3,-0.5980,0.3926,Scrap yard - bailer crushing copper tanks.
+212,train,4,-0.1560,0.1996,"Footsteps Down Wooden Stairs, woman, slow, with start & stop."
+213,train,1,0.1702,0.0420,"Indoor Swimming Pool, dive."
+214,train,1,-0.4356,0.0420,Metronome ticking at 100 beats per minute.
+215,train,3,-0.4642,0.1390,Refuse transfer station - compactor in final boost cycle.
+216,train,3,-0.4010,0.3366,"Electronic punch, 1966."
+217,train,4,-0.4596,0.1980,Refrigerator hum.
+219,train,2,-0.4700,0.3334,Small saw being set by hand using a file.
+220,train,2,-0.4024,0.1820,"Blacksmith, shoeing a horse. (Close perspective, no speech.)"
+221,train,2,-0.4910,0.2296,"Hand-drill, single hole in metal."
+222,train,1,0.0326,0.0278,Pigeons rising.
+223,train,2,-0.3210,-0.2190,Water: Tap dripping slowly
+224,train,0,-0.6040,0.3634,"Telephone receiver lifted, dialling tone. (STD telephone.)"
+225,train,0,-0.2580,0.1474,"Interior, false start, start, revving and manoeuvring, switch off. (Bedford light van.)"
+226,train,1,0.4678,-0.1702,"Large fountain, recorded close left centre with some traffic - 1972 (1W2,reprocessed)"
+227,train,3,-0.5132,0.3108,Bleeps for personal contact.
+228,train,4,0.1078,0.3118,"Ten Pin Bowling, players practising before match."
+229,train,3,-0.5824,0.5268,Space craft lands. (Futuristic Spot Effect.)
+230,train,3,0.1200,0.0746,Small waterfall - a thin waterfall in fast running stream with long drop.
+231,train,3,-0.3112,0.1726,"Main Railway Station, with indiscernible P.A. announcement & arriving train."
+232,train,0,-0.7474,0.4400,Telephone dialling tone.
+233,train,1,-0.0946,-0.2342,Klaxon and lift descending on board aircraft carrier. World War II. (From 78 r.p.m. disc)
+234,train,2,-0.5454,0.2610,"Gully emptier arrives, drain opened, pipe inserted, drain cleaned and flushed, pipe retracted and stowed away, vehicle moves off."
+235,train,3,-0.2030,0.3498,Steam boat hooter (Mississippi)
+236,train,2,0.2420,0.2840,Applause from thirty people.
+237,train,0,-0.3068,0.0824,Ready-mixed cement lorry manoeuvres into position and discharges cement. (Some voices)
+238,train,3,-0.3468,-0.0142,Snow plough
+239,train,4,-0.3434,0.1552,Loco marshalling area
+240,train,0,-0.2258,-0.1214,"Lift in Block of Flats, doors close, descends, doors open. (Automatic lift.)"
+241,train,2,-0.2314,0.1080,"Sailing Ship: Gaff-rigged Ketch, Interior, day cabin, creaks."
+242,train,1,-0.2902,0.0902,Geiger Counter operating.
+243,train,0,0.3386,0.0470,"Mountain stream, fast running water over rocks. (Isle of Skye.)"
+245,train,0,0.2160,-0.0810,"Heavy rain, on turf and trees."
+246,train,1,-0.0894,0.4370,Geese cackling.
+247,train,2,-0.1880,-0.2030,Washing Up.
+250,train,4,0.0680,-0.0844,"Household: Microwave, Tricity Model 2002T, Defrosting."
+251,train,0,-0.3326,0.2112,"English Electric Lightning, exterior, starting-up proceedure. (Jet engined fighter plane.)"
+253,train,2,0.6496,0.0610,Birds & Backgrounds: Nightingales singing in close perspective.
+254,train,1,-0.1930,-0.2274,RGD tape machine operating with start and stop.
+255,train,1,-0.1054,0.0946,Car Wash. (Recorded inside car).
+256,train,4,0.2556,0.2360,Weather: Rain with rolls of thunder.
+258,train,1,-0.5524,0.5400,Machine hum with heartbeat. (Futuristic Spot Effect.)
+259,train,3,-0.3360,0.1760,Calculator operating. (Computer atmosphere.)
+260,train,1,-0.1400,0.2960,"Supermarine Spitfire, exterior, start, run up, misfire, rev up, tickover, taxi away. (World War II fighter, one piston engine.)"
+261,train,2,0.2036,-0.0924,Washing Up.
+263,train,0,-0.3376,0.0766,Modern WC.
+264,train,0,0.1906,0.3820,"Sheep, flock on Hampshire Downs."
+265,train,2,-0.1880,0.2176,"A roulette wheel spun several times. (Close perspective, no background)"
+266,train,4,-0.2564,-0.0050,"Greyhound Racing, dog trap springs open."
+267,train,2,-0.4718,0.3868,A hand operated food mixer.
+268,train,2,-0.4454,0.3676,"Wood lathes turning soft wood, 2,250 rpm."
+269,train,0,-0.2570,0.2136,"Billiards, scoreboard being used. (Sliding indicator type.)"
+270,train,0,-0.6434,0.5130,"Irish Wolfhound, howling, barking & whining."
+271,train,4,-0.4844,0.4486,Dragon's footsteps. (Specially created effect.)
+272,train,1,-0.6494,0.4420,Timber creaking.
+274,train,4,-0.3278,0.2840,Period cell doors. Grill door in corridor opened.
+275,train,3,0.2566,0.1656,Garganey.
+277,train,0,-0.1882,0.2522,"Fax machine (Pitney Bowes 8000) - dial out, send"
+278,train,0,0.0160,0.4710,Great Tom clock striking 12 o'clock
+280,train,3,-0.2964,0.1336,Raking grass.
+281,train,0,-0.5820,0.5302,"A 160 foot elm felled by chain saw driven by a 2-stroke motor, wedges hammered in at 4', tree falls."
+282,train,4,0.1722,0.1488,Thunderstorm with light rain.
+283,train,4,0.0870,0.3336,"Blackpool Tram, bell rung once to stop tram."
+284,train,0,-0.2760,0.0152,"Refuse Skip, rummaging in full skip with distant traffic."
+285,train,0,-0.2334,0.0730,"Monorail train passing, Darling Harbour - city atmosphere with footsteps, some distinct speech. Monorail train passes overhead (ID point at 1'22"" for train approach)."
+286,train,4,-0.2580,-0.0324,Blackpool Tram points being changed.
+287,train,1,-0.2904,0.0606,Post Office radio link operating.
+288,train,2,-0.2680,0.0890,"Barman setting out bar, background traffic"
+289,train,2,-0.1384,-0.0464,"Sound of lorries parking and unloading, with speech and occasional footsteps. (Covent Garden)"
+291,train,4,-0.2136,0.2370,"Land Rover, interior, horn sounded."
+292,train,0,-0.4480,0.4850,Klaxon and lift descending on board aircraft carrier. World War II. (From 78 r.p.m. disc)
+293,train,4,-0.0720,-0.2380,Volcanic type rumble. (Concentrated Spot Effect.)
+295,train,3,0.3430,-0.0532,Rain on water. (Close perspective.)
+296,train,4,-0.0344,-0.0734,"Windmill - exterior, sails rotating in wind."
+297,train,3,-0.3502,0.1542,Warble. (Specially created electronic sound.)
+298,train,1,-0.1702,0.0474,"Pigeon, landing with flap of wings."
+299,train,2,-0.5690,0.4766,Door creaks open & shut twice.
+300,train,4,-0.2804,0.0352,Petrol Stations: Air pressure pump in tyre being inflated
+303,train,0,-0.1744,-0.1564,"Grandfather clock ticking. (Bell type Grandfather clock with Whittington chimes, manufactured in London 1845.)"
+304,train,4,-0.3764,0.2786,"Telephone, ring & handset lifted. (Push button telephone.)"
+305,train,2,-0.7834,0.3064,Pair of metal gates opened four times with occasional squeaks.
+306,train,1,-0.4502,0.1210,A flit spray operated. (Fly spray)
+307,train,2,0.0292,-0.1404,Head sails flapping with wash (STS Malcolm Miller).
+308,train,4,-0.3542,0.1624,Hammering brick wall - falling debris.
+309,train,2,-0.0084,0.1350,Dusky Lory.
+310,train,0,0.3966,0.3444,"Applause at concert for Soloist. (Recorded at the Royal Albert Hall, London.)"
+311,train,2,-0.1648,-0.0034,Electronic monotony.
+312,train,4,-0.4210,0.0804,Spray painting.
+313,train,4,-0.4064,0.0756,"A heavy object dragged through ice and snow (2J1, reprocessed)"
+314,train,1,-0.5200,0.0474,"Hand basin, water running out of hand basin."
+315,train,2,-0.5000,0.2400,Pulsating hum. (Specially created electronic sound.)
+316,train,4,0.3216,0.0360,"Seawash: Heavy, close perspective"
+317,train,3,0.0986,-0.1692,Goods train entering tunnel without siren. (Recorded at trackside.)
+318,train,3,0.0024,0.3434,"Lloyds of London, Lutine bell rung once (for a total wreck)."
+319,train,1,0.5370,0.1912,"A country idyll, countryside atmos. - 1972 (7L, reprocessed)"
+320,train,3,-0.0648,-0.3404,Gound level with traffic in 1969. Half-hour
+321,train,3,-0.3448,0.0370,Milk float stops. (Recorded on float)
+322,train,3,0.2480,0.2414,"One horse neighs, exterior."
+323,train,2,-0.4668,-0.0952,Modern WC.
+324,train,4,-0.4200,0.2136,"Footsteps Down Metal Stairs, man, fast, with start & stop."
+325,train,2,-0.1326,0.1000,"British Saanen Goat (interior) & Kid (exterior), goat bleats, kid returns call, with some birdsong."
+326,train,0,-0.4604,0.2156,"Hacksaw, small piece of Formica."
+327,train,1,-0.5292,0.2834,Donkey braying
+328,train,4,0.1918,0.2196,"Particle beaming device, run up, fades. (Futuristic Spot Effect.)"
+329,train,3,-0.3688,0.3264,"Agitated birds and cockatiel screeching (rec. Petersfield, Hants) - 1986 (1B19,reprocessed)"
+331,train,2,-0.0056,-0.2232,"Cars: 1972 B.M.C. Mini, 1000cc engine. Exterior, slow approach and stop"
+332,train,1,-0.3488,0.2014,German telephone engaged tone. (As heard from London.)
+333,train,1,-0.4014,0.1542,"Irish Wolfhound, howling, barking & whining."
+334,train,4,-0.3444,0.2458,"Pack of Malamute Alaskan Huskies howling, exterior. (Pack of 18 dogs.)"
+335,train,1,-0.8258,0.4240,Metal squeak.
+336,train,0,0.1040,0.2552,"A cockatiel calling (rec. Petersfield, Hants) - 1986 (1B19,reprocessed)"
+337,train,3,-0.3532,0.3908,Tug Whistles - turning to port (one blast)
+338,train,3,-0.0786,-0.1230,Wind whistling through a crack.
+340,train,2,-0.4766,0.1712,"Hand-drilling in wood, countersinking from 43"""
+341,train,1,-0.6030,0.2424,Garden hose turned on & runs.
+342,train,4,-0.2918,0.2546,"Slow tuning between 8-9 Mhz, with morse teletype atmosphere"
+343,train,1,-0.5360,0.2532,"Large, busy, vehicle repair shop."
+345,train,1,-0.2586,0.2326,Hail falling on umbrella.
+346,train,4,-0.5044,0.2132,Digital watch alarm
+348,train,4,0.1824,0.1760,Claps of thunder with rain. (Specially created)
+349,train,0,-0.0888,-0.0288,"Pigeon, landing with flap of wings."
+350,train,0,-0.2698,-0.1322,"Lift in Block of Flats, doors close, descends, doors open. (Automatic lift.)"
+351,train,4,-0.1892,0.0444,"Polar wind, very strong & gusty."
+352,train,2,-0.1996,-0.0590,Modern 35mm cine projector. Start run and stop (without sound).
+353,train,1,-0.2874,0.0920,Cupping massage.
+354,train,2,-0.3380,0.2440,"Grain Blower, exterior, drawing up barley, blowing it into the storage tanks, beginning of suction. (Driven by a John Deer 2650 tractor.)"
+355,train,2,-0.5770,0.0020,Bath emptied.
+356,train,2,-0.2508,0.0166,Dolphins echo underwater (NZ)
+357,train,1,-0.3278,0.0668,Model Railways: Hornby HO-Gauge Clockwork train c.1935. Derailments
+358,train,0,-0.3170,-0.1102,"Lift: Old-Fashioned, Descends, stops at 4 floors, gates open & close."
+359,train,1,-0.2430,-0.0510,Door knocker banged three times.
+360,train,1,-0.0874,0.4170,Mid-race with PA & passes at intervals (1994 Silverstone Grand Prix)
+361,train,3,-0.3194,-0.0714,"Renault 1100 saloon, starts. (1964 model.)"
+362,train,0,-0.0824,0.0120,"Motor Van: Fast Run in traffic, occasional stop & start, ends on motorway, interior, (Ford Anglia 105E, 1963 model, 997cc)."
+363,train,0,-0.1784,0.1296,China: Vegetable Picking.
+364,train,0,-0.1288,-0.3082,City skyline
+365,train,1,0.1706,0.0960,Sound of fish frying in a pan.
+366,train,1,-0.3404,-0.0510,A strip lighting hum.
+367,train,1,-0.4384,0.0200,Steam from boiling vessel (copper) - Smiles Brewery
+368,train,0,-0.5434,0.2190,One pony munching. (Indoors)
+369,train,4,0.0350,-0.0414,Steam boat journey with paddle wash (Mississippi)
+370,train,3,0.5590,-0.0710,"Robin singing, with distant Sheep."
+371,train,4,-0.2890,0.2480,"Continuous body falls, continuous heavy movement."
+373,train,0,-0.4554,0.3610,"Pool Game: Money inserted, table set up."
+374,train,2,-0.5844,0.2086,Filling casks - Smiles Brewery (small traditional brewer)
+375,train,1,0.1310,0.3460,Sound of Ruddy Shelduck.
+376,train,4,-0.2610,0.0680,MRI (Magnetic Resonance Inducer) body scanner
+377,train,2,0.1850,0.2040,Restless sheep in shed. (With distant birds.)
+378,train,0,-0.3704,0.0220,"Refuse Skip, rummaging in full skip with distant traffic."
+379,train,2,-0.3150,0.0730,Liquid bubbling. Continuous very deep sound.
+380,train,2,-0.2634,-0.0560,"Gas Stove, one ring lit, burns, turned off."
+381,train,4,0.0990,0.1200,Rainforest - 09.00 hrs
+382,train,0,-0.2190,0.0560,A teapot filled with water.
+383,train,0,-0.4044,-0.0156,Emptying sink.
+384,train,1,-0.3234,0.0070,Water running and stopping in cavern.
+385,train,1,0.0626,-0.2270,"Desert wind - dry, hot, sandy, constant."
+386,train,0,-0.0894,0.0506,"Exterior, passing at 30 m.p.h. (Badly worn Sunbeam Rapier, 1962 model)"
+387,train,0,-0.4314,0.4330,Stuka dive bombers. (World War II German Bombers)
+388,train,2,-0.2680,0.1150,Blustery wind
+389,train,4,0.3688,0.0268,Jungle atmosphere. (Comedy Spot Effect.)
+390,train,2,0.0350,0.1440,Dusky Lory.
+391,train,1,-0.1664,-0.3240,"Washing Machine: Hotpoint Twintub, Domestic, worn out model c. 1966."
+392,train,2,0.1426,0.0020,"Rapids, rushing water. (General perspective)"
+393,train,0,0.0196,0.1674,A cat mewing and purring (indoors with background)
+394,train,3,-0.0634,0.0176,"Land Rover, exterior, passes right to left."
+395,train,0,-0.3224,-0.1380,Spade digging earth.
+396,train,3,0.0336,0.2450,Horse canters past on muddy forest track.
+397,train,2,-0.2708,0.2776,Beating egg with fork.
+398,train,3,-0.3180,0.2916,Wood slowly creaking & crushed.
+400,train,1,-0.1586,0.1668,"Steam Roller: Start, running, stop. Interior"
+401,train,4,0.2450,-0.1834,Light rain in woodland Nga Manu Sanctuary (NZ)
+402,train,1,-0.2310,0.2040,Old jalopy. (Comedy Spot Effect.)
+403,train,1,0.0400,-0.3460,Weather: Wind in trees.
+404,train,1,-0.3334,-0.0754,"Congregation standing in crypt church - 1984 (7M2,reprocessed)"
+405,train,2,-0.3766,0.1892,Scrap yard - bailer crushing copper tanks.
+406,train,0,-0.4964,0.1000,"Background hum suitable for food & drink machines, lighter sound."
+407,train,1,-0.1400,0.0830,"Fire, heavy flames crackling."
+408,train,3,-0.2924,0.2180,Cracking an egg into a basin.
+409,train,1,-0.1004,0.1310,"A potato riddling machine switched on, runs, switched off."
+410,train,2,-0.5064,0.3116,14 inch saw in timber yard.
+412,train,0,-0.4890,0.3330,"Indoor Ice Rink, interior, single skater. (Close perspective recording.)"
+413,train,4,-0.0594,-0.1674,"Triumph 650cc twin, passing."
+414,train,4,-0.5074,0.4716,Lions eating carcass (exterior)
+415,train,0,-0.3544,0.2560,"Archery, arrows passing."
+416,train,2,-0.0984,-0.2980,Breeze
+417,train,3,-0.1544,0.1590,1 man starts and stops (reprocessed)
+418,train,4,-0.6478,0.4474,Telephone engaged.
+419,train,0,-0.6694,0.2136,Gargle. (Comedy Spot Effect.)
+420,train,4,0.5336,-0.0290,Brook flowing.
+421,train,2,-0.2860,0.0804,"Gunfire & Guns: A .303 rifle, operating the bolt ."
+422,train,2,0.1748,-0.0158,"One man, rowing on park lake with heavy rowlock sound."
+423,train,2,-0.1618,0.1446,"Telephone, 20 digits dialled (acoustic & pulses). (STD telephone.)"
+424,train,3,0.0628,-0.1038,"Blaenau Festiniog Light Railway, Steam Train starts & departs. (Recorded approximately 1 mile away.)"
+426,train,3,0.0362,0.0954,Frying an egg.
+427,train,2,-0.2846,0.0564,High-pitched wind.
+428,train,4,-0.4590,0.0680,"Exterior, two false starts. (Riley 9 h.p. saloon, 1929 model)"
+429,train,4,-0.5552,0.4090,"Dentists, high-speed drill operates with pauses & general surgery atmosphere."
+430,train,3,-0.2306,-0.0182,Creed keyboard perforator operating. (c.1925)
+432,train,0,-0.6438,0.5148,"A ghost train ride with sirens and bells - Jan '1980 (5F2,reprocessed)"
+433,train,0,-0.5074,0.3540,Donkey braying
+434,train,0,-0.0876,0.0252,"Electronic - bleeps on cash register - 1982 (2R1,reprocessed)"
+435,train,2,-0.6632,0.4632,American Police Siren being sounded.
+436,train,3,-0.3214,0.0632,Diesel trains shunting.
+437,train,0,-0.2502,0.2544,One car passes noisily (1994 Silverstone Grand Prix)
+438,train,3,-0.3366,-0.0096,Mining with pick.
+439,train,1,0.1334,-0.0326,"Household: Wash Basin, plug put in, tap turned on and off."
+442,train,0,-0.1934,0.0576,Man climbing ladder (rubber boots).
+443,train,4,-0.2052,0.1032,"Rotary Lawn Mower, false starts."
+444,train,1,-0.0758,-0.1800,White noise filtered to simulate sea effects. Ripples.
+445,train,0,-0.2362,0.1642,"Hand Saw, sawing a piece of plywood."
+446,train,2,-0.3296,0.2048,"2 metal cascades.(84F) 15"", 14"
+447,train,3,-0.0504,0.0940,"16mm RCA cine projector. Start, run, stop."
+448,train,3,-0.2376,0.0912,Several short runs on hand operated sewing machine (rec. 1971).
+449,train,2,-0.4160,0.3196,"Large, busy, vehicle repair shop."
+450,train,3,-0.3906,0.2866,A Siamese cat mewing.
+451,train,2,-0.1986,-0.0576,Modern 35mm cine projector. Start run and stop (without sound).
+452,train,2,-0.5842,0.3838,"Dogs: Beagles, Interior, two being fed, fight breaks out at 1'50"", growling and sniffing."
+453,train,3,-0.1218,0.0744,Unmodulated groove on blank record. (Duration 4m24s if played at 45rpm.)
+454,train,3,-0.1142,-0.2486,Low-pitched wind.
+455,train,2,0.0348,0.0790,"Bath, someone having a bath."
+456,train,4,-0.2280,-0.0046,"Crash: Wine Glass, dropped but not broken."
+457,train,0,-0.1460,0.0986,"London Underground, Seven Sisters Station, train arrives, announcement on P.A. system ""Mind the doors"", train departs, station atmosphere. (Victoria Line.)"
+458,train,0,-0.2452,0.1638,"Whiplashes, four times. (Horror Spot Effect.)"
+460,train,4,0.0496,0.0448,Pigeons actuality.
+461,train,0,-0.1682,-0.0028,"National Daily Newspaper Printing Press, chatter, hooter at 0m40s, presses start up & gather speed."
+462,train,1,-0.5312,0.3018,Crash: Neon light tube bursts.
+463,train,3,-0.2172,0.0078,Wound up clock. (Comedy Spot Effect.)
+466,train,3,-0.4934,0.4158,"Arc welding machine, switch on, weld off."
+467,train,1,-0.1778,-0.0304,Mayer circular fleece-knitting machine.
+468,train,3,0.2734,-0.1176,Man punting.
+469,train,1,-0.3966,0.2148,A cat eating.
+470,train,2,-0.4182,0.2968,Wind machine
+471,train,3,-0.1990,-0.1158,Curtains being pulled. Wooden rings on wooden rod.
+472,train,0,-0.3952,0.0458,Constant hiss of steam. (Close perspective.)
+473,train,1,-0.2814,0.1754,D.C. rotary converter operating in short bursts.
+474,train,0,0.0474,0.1438,Sleigh running over frozen road.
+475,train,1,-0.4140,0.1540,Car ramp.
+476,train,4,-0.1894,0.0070,"Steam Roller: Start, running, stop. Interior"
+477,train,2,-0.1866,0.2004,"A potato riddling machine switched on, runs, switched off."
+478,train,0,0.0874,-0.1224,"Seagulls fighting for food - close perspective gulls with background waves and distant boat engine (1S10,reprocessed)"
+481,train,1,-0.4698,0.3498,BT Strowger electromechanical exchange. (1922 onward.)
+482,train,2,-0.2190,0.0186,"A41 at night, occasional fast traffic with quiet intervals. (No bird song)"
+483,train,2,0.1010,0.2660,Toy Mouse squeaker.
+484,train,4,-0.1190,-0.2390,"Newcastle Tram, interior, tram running with stops & starts. (Recorded on bottom deck.) (Tram built 1903.)"
+485,train,2,-0.2690,-0.0744,A corn sucker feeding corn from silo to lorry
+486,train,2,-0.0130,0.0390,Rainforest - 09.00 hrs
+488,train,3,0.2706,-0.0574,Thunder roll  (with rain).
+489,train,2,-0.1960,0.1112,"Chieftain Main Battle Tank, exterior, pass on hard surface. (Diesel engined tank.)"
+490,train,4,-0.3724,0.0280,Background static to echoes from the moon.
+492,train,0,-0.4794,0.3140,Portcullis closing. (Specially created effect)
+493,train,1,-0.2154,0.2840,"Oil Drilling, skidoo departs."
+494,train,4,0.0196,-0.1924,"Night - cicadas in Boca Raton, Florida."
+495,train,0,-0.3234,0.0996,"Gear wheels running, driven by steam engine. (No engine noise)"
+496,train,0,-0.3434,0.0496,Electronic machine buzz. (Futuristic Spot Effect.)
+497,train,3,-0.4304,0.1856,"Building coal fire using paper, kindling & bellows."
+499,train,2,-0.1404,0.0966,"Chieftain Tank, firing two rounds of 105mm shells. (Middle-distant perspective.)"
+500,train,2,-0.5960,0.3756,"Chopper being sharpened on an old fashioned, hand-turned stone wheel."
+501,train,1,-0.3420,0.2196,Car ramp.
+502,train,2,-0.1144,-0.1880,White noise filtered to simulate wind at constant pitch. Wind 12. (3 tones up from Wind 11)
+503,train,4,-0.3114,-0.2544,"Gunfire & Guns: Revolver, Broken open and closed."
+504,train,3,-0.3010,-0.1384,Old-type Electric Crane operating.
+505,train,2,-0.0994,-0.2460,"Cars: Vintage motor car Citroen 5cv van, 1924. Interior, 1st gear to 2nd gear"
+506,train,3,-0.4434,0.4426,"Leopards, close up, growling & breathing."
+507,train,3,0.0100,0.0740,"Trimphone warble note, receiver lifted. (Recorded at receiver's end.)"
+508,train,4,-0.2544,0.0620,"Cars: Benz ""Comfortable"" 1900 Open Top. Exterior, slow approach and stop. Single cylinder, belt drive, 3 1/2 h.p."
+509,train,3,-0.2134,-0.1260,"Supermarine Spitfire, exterior, circling and diving. (World War II fighter, one piston engine.)"
+510,train,4,-0.2754,0.0906,Constant movement on a soft surface. (Created to simulate troop movements over rough ground)
+511,train,1,0.1980,0.0000,"Stable door opened, horses lead out, some wind noise."
+512,train,4,-0.3240,0.1746,"Heathrow Airport viewing base, general atmosphere with sound of aircraft."
+513,train,4,0.2546,0.1060,"Rooks in the tree tops - 1972 (1B4, reprocessed)"
+514,train,2,-0.2654,0.0806,Tree falling.
+515,train,3,0.0670,0.0500,Santa Monica: Bowling alley.
+516,train,1,-0.3044,0.3180,"Slow tuning between 8-9 Mhz, with morse teletype atmosphere"
+517,train,3,0.3790,0.1710,"Scuba Diving: Dive into water and swim, on surface"
+518,train,3,-0.1120,0.0696,Goods train entering tunnel without siren. (Recorded at trackside.)
+519,train,3,-0.3074,-0.0074,"Telephone, 4d, drops into coin box. (As heard from distant end.)"
+521,train,3,-0.1200,0.2306,"Supermarine Spitfire, exterior, circling and diving. (World War II fighter, one piston engine.)"
+522,train,4,0.2356,0.2636,"Narrow-Gauge Light Railway, exterior, train arrives at station, whistles, locomotive reverses & lets off steam."
+523,train,3,-0.6810,0.3856,"Summer, Atmosphere: June, hot weather, close buzzing of bees. (For use at low level)."
+524,train,3,-0.1980,0.1920,Traffic with continuous hooters (Old Town Cairo).
+525,train,2,-0.5720,0.3760,Car approach & skid - 1971 (84E)
+526,train,1,-0.2170,-0.3094,Mid pitch pulsing hum. (Futuristic Spot Effect.)
+527,train,1,0.5536,0.0786,"Cliff top with seagulls circling overhead (20C,reprocessed)"
+528,train,4,-0.3084,-0.0384,Room full of ticking clocks
+529,train,0,-0.2260,-0.0264,"Bicycle pedalling and freewheeling. (Straight handle barred model, c. 1936.)"
+530,train,3,-0.5044,0.1650,"Apricot portable micro computer, switch on, disk loaded, machine boots & operator runs programme. (1985 model.)"
+531,train,0,-0.1620,-0.0140,"Tram, start & accelerate away."
+532,train,1,-0.6784,0.2760,Door creaking.
+533,train,4,-0.2844,-0.0884,"Launderette, dryer door closed, sixpence in slot, 'high-dry' cycle, door opened."
+534,train,0,-0.6550,0.4840,"1-2 Cascading glass (5C1) 2"", 3""."
+535,train,0,-0.3804,0.1966,"Hand-drilling in wood, countersinking from 43"""
+536,train,1,-0.1740,0.0360,Deep wind.
+537,train,1,-0.5734,0.2760,Sauna - water poured over coals.
+539,train,2,0.0160,0.0526,Direct contact recording of foetal heartbeats. (38 weeks)
+540,train,0,-0.5040,0.2120,D.C. rotary converter operating in short bursts.
+541,train,1,0.1206,0.0630,"Billiards, game in progress. (Single game, no speech.)"
+542,train,1,-0.1520,0.0440,Tree being chopped down
+543,train,2,-0.2330,0.1326,"Open coal fire, shovelling coal into a metal hod."
+544,train,1,-0.1924,-0.0324,"Household: Washing Machine, manual, starts, runs and stops."
+545,train,2,-0.0862,0.2872,"Rural England, village pond with frogs, very distant traffic."
+546,train,4,-0.0520,0.0680,"Pigs, interior, general atmosphere of approx 20 pigs feeding, very active with some loud squeals."
+547,train,3,-0.0904,0.2180,"Match struck - open fire lit, crackle of flame."
+548,train,4,0.2156,-0.0500,Rainforest - 23.00 hrs
+549,train,4,-0.3104,0.0180,A scythe being used.
+550,train,1,-0.2150,0.4450,Single projectile approach and ricochet. (Specially created effect)
+551,train,2,0.6746,0.0300,"A country idyll, countryside atmos. - 1972 (7L, reprocessed)"
+552,train,3,-0.3440,0.0126,Tractor: Driving on uneven ground.
+553,train,2,-0.5980,0.1976,Gargle. (Comedy Spot Effect.)
+554,train,3,-0.1098,0.2156,Polar Bear splashing in water.
+555,train,0,-0.0854,-0.3070,"Sikorski 61N, Helicopter, interior, Taxi and rolling take-off. (24 seater with General Electric CT 58 Turbine engine)"
+556,train,1,-0.3864,0.3030,Automatic rifle firing in bursts.
+558,train,4,-0.3500,0.0490,Geiger Counter operating.
+559,train,4,-0.4440,0.4020,Street battle in Saigon. Light and medium fire.
+560,train,1,-0.4264,0.3186,Door creaks open & shut twice.
+561,train,4,-0.4574,0.3190,"Electronic game, Space Invaders. (NB track is mono.)"
+562,train,2,0.4896,0.0150,"Seawash: Around ship's rudder, light"
+564,train,4,-0.2044,0.2340,"Hand-Operated Sewing Machine, several fairly long runs."
+565,train,0,0.0086,-0.0550,RGD tape machine operating with start and stop.
+566,train,4,-0.1050,0.0710,Wound up clock. (Comedy Spot Effect.)
+567,train,1,-0.2180,-0.0556,"Apricot portable micro computer, switch on. (1985 model.)"
+568,train,3,0.2690,0.0076,"Frogs and insects,late evening ,Maranhao (village NE coast,Brazil)"
+569,train,2,-0.2174,0.2810,"Blacksmith, shoeing a horse. (Close perspective, no speech.)"
+570,train,0,-0.0634,0.0840,"Footsteps Down Wooden Stairs, woman, slow, with start & stop."
+571,train,3,-0.4684,0.3246,Gunfire: Machine Gun burst.
+572,train,0,-0.0644,0.0220,"Match struck - open fire lit, crackle of flame."
+573,train,0,-0.1890,0.1156,One bulldozer demolishing house in preparation for motorway construction.
+574,train,4,-0.3490,0.3896,"Warble Frequency Notes, 500 Hz. (Approximate frequency.)"
+575,train,4,-0.2760,0.4270,Citroen BX - high engine revving.
+576,train,3,0.0926,0.3516,Thunder crash.
+577,train,2,-0.1354,-0.0464,"Cars: 1972 B.M.C. Mini, 1000cc engine. Exterior, slow approach and stop"
+578,train,2,-0.5504,0.3690,French telephone engaged tone. (As heard from London.)
+579,train,1,-0.2550,0.4656,"Vespa Scooter, start into constant run with gear changes, stop, switch off. (Recorded on scooter.)"
+580,train,2,-0.1870,0.1706,"Volcanic eruption, eruption with falling debris."
+581,train,1,-0.2410,-0.0394,"Pressure hose, cleaning yard."
+582,train,2,-0.0110,0.1740,Bell Punch ticket machine operated once. (London Transport.)
+584,train,0,-0.2384,0.0196,"Birds flapping wings with faint calls (rec. Petersfield, Hants) - 1986 (1B19,reprocessed)"
+585,train,2,-0.3260,0.1426,Barman up from cellar carrying box of bottles (ends abruptly)
+586,train,4,0.0132,0.4776,Big Ben chiming & striking 1 o'clock.
+587,train,1,-0.3530,0.0440,Man climbing ladder (rubber boots).
+588,train,3,-0.2250,0.2200,A tornado. (Spot effect.)
+590,train,4,-0.2074,-0.0414,"Flying Fortress, interior, engines starting. (Recorded inside cockpit.) (World War II US bomber.)"
+591,train,2,-0.2534,0.1726,General purpose crackle.
+592,train,4,-0.0596,0.0874,"Fast traffic, occasional pauses, on a wet main road."
+594,train,4,0.0336,0.1796,Thunderstorm with light rain.
+595,train,3,-0.5800,0.5370,Continuous ringing of electric alarm. (Deep tone)
+596,train,4,-0.2314,0.2556,"Footsteps in snow, 3 men. (With start and stop)"
+597,train,4,-0.3320,0.1990,"Fencing, in progress, no scores called."
+598,train,2,-0.2264,0.1156,Snow plough
+599,train,4,-0.3840,0.2186,"One tree sagging and crashing into water - 1972 (7K, reprocessed)"
+601,train,2,-0.0266,0.0380,"Activity in a hospital corridor - 1981 (3H1,reprocessed)"
+602,train,4,-0.1224,0.3604,"Supermarine Spitfire, exterior, start, run up, misfire, rev up, tickover, taxi away. (World War II fighter, one piston engine.)"
+603,train,4,-0.4058,0.1220,"Fireworks, Mine of Serpents."
+604,train,3,-0.4630,0.2216,"Building coal fire using paper, kindling & bellows."
+605,train,1,0.0966,0.1470,Hens.
+606,train,1,0.1092,-0.1610,"Traffic on wet city street with dripping water - 1981(1T6, reprocessed)"
+607,train,2,0.0834,0.1688,Dolphins echo underwater (NZ)
+608,train,1,-0.1754,-0.1294,"House to house milk delivery, late morning."
+609,train,0,-0.1944,0.3220,Donkey braying.
+610,train,1,0.2630,0.0076,Constant movement background on a crisp surface. (Created to simulate troop movements over rough ground)
+611,train,4,-0.5204,0.3310,Geiger Counter operating.
+612,train,0,0.7190,-0.0532,"Birds & Backgrounds: Devon Hedgerow, dawn."
+613,train,2,-0.2976,0.0186,Sash window opened & shut.
+614,train,2,0.1488,0.2742,"Swimming: Dive in, one swimmer training"
+616,train,0,0.0848,-0.0132,1 woman departs (reprocessed)
+617,train,1,0.1842,0.1528,Molten gold poured into water.
+618,train,3,-0.0276,0.3000,Harness jingling. (No animal sounds)
+619,train,1,-0.0814,0.3912,Falling pennies. (Specially created effect)
+620,train,3,0.1148,-0.0724,Kilometre of steel emerging to be cooled
+621,train,2,-0.1150,-0.1110,Gently pulsating humming. (Specially created electronic sound.)
+622,train,2,-0.1528,0.4086,Geese cackling.
+623,train,2,-0.2112,0.0624,"Skiing: Cross country, manoeuvres, start and stop, close perspective of skis on snow"
+624,train,1,-0.0610,0.2690,Falling pennies. (Specially created effect)
+625,train,2,0.1858,-0.0700,Kilometre of steel emerging to be cooled
+626,train,1,-0.6502,0.2614,"Walking, 1 person in mud"
+627,train,4,-0.0718,0.4298,Christchurch College clock striking four o'clock.
+628,train,0,0.1936,0.0956,Fire: Hoses playing onto fire
+629,train,0,0.5204,-0.0532,"Water: Under bridge, atmosphere, Canal"
+630,train,2,-0.0964,0.3056,"Le Mans, cars entering Mulsanne Corner."
+631,train,0,-0.4214,0.4296,Colliding ships. (Comedy Spot Effect.)
+633,train,3,-0.0800,-0.2518,Sound of an airlock opening & closing. (Specially created electronic sound.)
+634,train,3,-0.2288,0.1342,"Restaurants: Large Canteen, quiet, hiss of steam HC."
+635,train,4,-0.0990,0.0922,Liquid bubbling. Continuous deep sound.
+636,train,0,-0.4200,0.3010,"Beer bottle breaks, with fizz."
+637,train,3,-0.4110,0.2086,"Hair dryer starts, runs & stops."
+638,train,2,-0.3614,0.3502,Several teleprinters receiving messages.
+639,train,3,0.3848,0.1126,"Scuba Diving: Dive into water and swim, on surface"
+640,train,3,-0.2728,0.1576,Wood splintering.
+641,train,1,-0.2520,0.0506,"Pintable, coin in slot, ball round 3 times, no bell."
+644,train,3,-0.2150,-0.0970,Cuckoo clock (1820) - ticking
+645,train,2,0.1634,0.2162,"Sheep, 30 to 50 ewes & lambs calling in field, scattered then approach, food bucket shaken, food into troughs, one lamb bleats on own, loud bleats. (Cows & birds heard occassionally in background.)"
+646,train,2,-0.4514,0.5424,Gentle alarm. (Specially created electronic sound.)
+648,train,0,-0.7848,0.7044,"NASA Saturn V project, countdown & checking sequence, firing Saturn V engine."
+649,train,3,-0.2982,-0.1540,Shutting side of wooden truck in steam railway goods yard.
+650,train,3,0.4090,0.0680,Two players knocking up on hard court in park.
+651,train,2,-0.0790,0.1004,Tractor: With Mechanical Hedge Trimmer.
+652,train,1,0.0300,-0.1070,"Volkswagon Golf GL - keys, start up, belt up, city drive."
+653,train,0,-0.0976,0.1498,Cutting and chopping food on a board.
+654,train,4,-0.3830,0.3478,"German U-Boat, one torpedo fired. (Recorded in torpedo room.)"
+655,train,4,-0.2938,-0.1310,"Bath, someone having a bath."
+656,train,0,0.2086,0.1260,"Match struck - open fire lit, crackle of flame."
+657,train,2,-0.3926,0.1712,Tree being chopped down
+658,train,4,0.1216,0.3786,"Arrow landing - 1972 (7M, reprocessed)"
+659,train,4,0.0086,-0.0444,"A roulette wheel spun several times. (Close perspective, no background)"
+660,train,0,-0.4534,0.2950,"Fireworks, Ground Mine."
+661,train,4,-0.1160,-0.1610,"Bicycle, 1936 Raleigh sports model, passes from left to right."
+662,train,3,0.1190,-0.0058,Small rowing boat on a lake. Erratic rowing.
+663,train,2,-0.1234,0.0712,"Country Scene: Tractor Ploughing, seabirds."
+664,train,4,-0.4274,0.2656,Dustbin lid falling & replaced.
+665,train,4,-0.3014,0.1560,High pitched warble & sting. (Specially created electronic sound.)
+666,train,2,-0.1542,0.3952,"Firework display at Alexandra Palace (with crowd) - 1973 (1F1, reprocessed)"
+667,train,0,0.1600,0.1678,A cat mewing and purring (indoors with background)
+668,train,1,-0.1556,-0.3010,Tractor: With Mechanical Hedge Trimmer.
+669,train,3,-0.5310,0.3790,"Spaniel, angry snarling."
+670,train,0,-0.3966,0.0790,Tank battle (World War 11 actuality) - 1975 (500S)
+671,train,3,-0.2980,0.3940,Several lambs and sheep bleating.
+672,train,2,-0.7844,0.4590,Particle beaming device (constant background). (Futuristic Spot Effect.)
+673,train,1,-0.3282,0.0840,Actuality recorded during air raids. Air raid.
+674,train,4,-0.3084,0.3680,"Hand-drill, single hole in metal."
+675,train,2,-0.4532,0.0610,"Bull Terrier snoring, interior."
+676,train,0,-0.2430,0.1078,"World War I Army Drill, troops moving through mud. (No orders.)"
+678,train,2,0.0068,0.3268,"Assorted sheep bleating - 1972 (7M, reprocessed)"
+679,train,2,-0.4800,0.3858,"Inverse gun, bursts. (Futuristic Spot Effect.)"
+681,train,3,0.0770,-0.2302,"Hollow sound, with buzz. (Specially created electronic sound.)"
+682,train,3,-0.2420,0.1258,4 men walking in single file along small passage.
+683,train,0,-0.3708,0.2976,"Sonic Boom, single boom as English Electric Lightning passes through sound barrier. (Jet fighter, c. 1967.)"
+684,train,4,-0.4152,0.2332,"Espresso coffee machine, person preparing coffee. (Some traffic in background)"
+685,train,1,-0.2324,0.3248,Teddy Bear squeaker.
+686,train,2,-0.2586,0.3428,"Dog, distant barking."
+687,train,3,0.3020,-0.1040,Sea from cliff top.
+688,train,4,-0.2204,0.1458,"Fax machine (Pitney Bowes 8000) - dial out, send"
+689,train,3,-0.3492,0.4278,"Leopards, close up, growling & breathing."
+690,train,0,-0.0288,-0.0254,Polar Bear splashing in water.
+691,train,1,-0.6288,0.5482,Saloon bar brawl. (Specially created effect)
+692,train,4,-0.4010,0.2912,"Cow being milked by hand, milk flows into churn, occasional 'moo' from animal being milked."
+693,train,2,0.2230,-0.0490,"Cows in shed, occasional distant calls, some quiet periods"
+694,train,4,-0.1430,0.0024,Firing squad preparing to fire and firing (with orders shouted) - 1967 (83D)
+695,train,3,-0.5536,0.2346,A kettle boiling.
+696,train,1,0.1156,0.2840,"More-or-less normal chicken - 1972 (7L, reprocessed)"
+698,train,3,-0.4700,0.4496,Wind machine
+699,train,1,-0.0990,-0.2488,Electronic multiple motors. (Futuristic Spot Effect.)
+701,train,3,-0.0158,0.3004,16ft speedboat (40hp outboard) - passing.
+702,train,0,0.2736,0.0318,"Country Scene: Sheep & Lambs, birdsong and stream in meadow."
+705,train,3,-0.4630,0.1834,Saw.
+706,train,4,-0.0214,-0.1570,"Electric fan starts, runs and stops."
+707,train,1,-0.0732,0.0420,Rainforest - 09.00 hrs
+708,train,3,-0.4756,0.0600,Emptying sink.
+709,train,4,-0.0434,-0.0986,"Human heartbeat, 58 bpm (average for fit young person)."
+710,train,4,-0.2220,0.0670,"Lift: Old-Fashioned, Gates open."
+711,train,2,-0.4736,0.2942,"Single cork pop and heavy guzzling - 1967 (7C, reprocessed)"
+713,train,4,-0.1366,-0.0390,"Tram, start & accelerate away."
+714,train,2,-0.5504,0.2326,"Chopper being sharpened on an old fashioned, hand-turned stone wheel."
+715,train,2,-0.3346,0.1054,"Scuba Diving: Breathing as heard in water, below surface"
+716,train,2,-0.2312,-0.1386,Washing Up.
+718,train,3,-0.3234,0.0926,2 men constant walking up sharp incline of loose stone.
+719,train,2,-0.3658,0.2108,Shells whistling & landing.
+721,train,2,-0.0386,0.1334,Skateboarding: One passing.
+722,train,1,-0.4772,0.2738,Explosions: Heavy
+723,train,1,-0.4024,0.2976,Hammering brick wall - falling debris.
+724,train,1,-0.5696,0.5120,"Tank Guns, .3 machine gun firing. (Recorded outside tank.)"
+725,train,1,0.2496,0.1038,Continuous ringing of glass wind bells.
+726,train,3,-0.3696,0.1904,"A ghost train ride with sirens and bells - Jan '1980 (5F2,reprocessed)"
+727,train,1,-0.3334,0.0814,"Hoisting bucket with windlass, uncoupled, lid closed."
+728,train,3,-0.1162,0.0134,"Small trickle with rain and rain drops, recorded at distance of 1ft (1W2, reprocessed)"
+729,train,4,0.6484,-0.0144,Linnet singing.
+730,train,4,-0.3310,0.4480,Mini Special skidding on a race track.
+731,train,0,-0.2924,0.0134,"Hawker Harrier, exterior, manoeuvring on ground. (Harrier Jump-Jet, vertical take off & landing fighter jet.)"
+732,train,0,-0.2076,0.1166,"Oil Drilling, skidoo departs."
+733,train,2,-0.2328,0.4348,Descending projectile passes from right to left. (Futuristic Spot Effect.)
+734,train,1,0.0466,-0.1796,"Household: Shower turned on, run and turned off."
+735,train,3,-0.1948,0.0324,"Lift: Auto lift control, relays and dynamos in background."
+736,train,1,0.0024,0.2980,"R.M.S. Queen Elizabeth, ship's siren, sounded once."
+737,train,4,0.2734,-0.0628,"Water lapping on loch shore. (Loch Broom, Ullapool.)"
+738,train,3,-0.3724,0.3258,Bull bellowing.
+739,train,0,0.0766,0.3400,Airedale barking.
+740,train,2,0.0442,-0.2552,Weather: Heavy rain.
+741,train,4,-0.4258,0.3970,tape spooling - beta sp - male interview exterior - fast spoolin
+742,train,2,-0.2586,0.0286,"Card sorter operating, occasional pause."
+743,train,0,-0.1866,0.2758,"Boxes on a roller conveyor belt moving from L-R, with occasional speech (rec. Covent Garden market) - 1973 (1M2,reprocessed))"
+744,train,1,0.3814,0.0538,"Royal Albert Hall: Applause, at 47"" tuning strings, at 1'23"" applause."
+745,train,2,-0.5604,0.3120,"An electric shaver switched on, runs."
+746,train,2,-0.1258,0.0862,Spray painting.
+747,train,3,0.2234,-0.0146,Thunder roll  (with rain).
+748,train,1,-0.3866,0.3420,"Irish Wolfhound, howling, barking & whining."
+749,train,1,-0.2486,0.0780,"Volcanic eruption, lava roar."
+750,train,4,-0.3314,0.1976,"Building coal fire using paper, kindling & bellows."
+751,train,4,-0.3186,0.3258,"Fax phone (Samsung SF40) - dial 11 digit number, access ring, send fax"
+752,train,3,-0.3246,0.2860,Single projectile approach and ricochet. (Specially created effect)
+753,train,0,-0.1498,0.2238,Eerie electronic noise. (Futuristic Spot Effect.)
+754,train,1,-0.4158,0.1038,Double hum. (Specially created electronic sound.)
+755,train,3,-0.1210,0.0352,Pigeons: Flapping and Cooing in coop.
+756,train,3,0.0440,0.1770,"Ducks quacking, with occasional flap of wings."
+757,train,0,0.1852,0.0856,Eight donkeys walking.
+758,train,4,-0.4824,0.2700,16ft speedboat (40hp outboard) - passing.
+759,train,1,0.6480,0.0120,"Willow Warbler singing, with distant cuckoo."
+760,train,3,-0.1566,-0.0148,"Mail Sorting Office, underground train passing."
+761,train,4,-0.2258,-0.0852,"Household: Microwave, Tricity Model 2002T, Defrosting."
+762,train,3,-0.0920,0.1638,"Blaenau Festiniog Light Railway, Steam Train starts & departs. (Recorded approximately 1 mile away.)"
+764,train,4,-0.4220,0.4304,Firework display at Thames South Bank.
+766,train,3,-0.1958,0.0538,Two milk bottles placed on step.
+767,train,4,-0.1996,0.0872,Alarm clock ticking.
+768,train,1,-0.1524,-0.0462,"Start engines & splutter out (4 piston-engined aircraft, interior)."
+769,train,3,-0.6042,0.4514,Camera clicks
+770,train,3,-0.2050,0.2450,Splash in water.
+771,train,4,-0.3726,0.3858,Tank riveter. (Specially created effect)
+772,train,1,-0.3014,0.1976,Barman collecting glasses from tables
+773,train,2,0.2876,-0.2220,"Wood fire, inside stove."
+774,train,0,0.0662,-0.0572,"Cwm Or' falls, North Wales (1W6,reprocessed)"
+775,train,0,-0.0948,0.0814,"Rolls Royce Silver Spirit, exterior, pass from left to right. (6.75 litres, 1986 model.)"
+776,train,1,0.3880,0.1404,Sedgewarbler singing.
+777,train,4,-0.4072,0.2980,"Milk carrier arrives at dairy, full bottles unloaded using fork lift trucks."
+778,train,3,0.3562,0.1458,Copenhagen City Hall - 1/4 hour
+780,train,1,-0.3090,0.1686,Hedge clipping.
+10,test_held_out,,,,
+14,test_held_out,,,,
+17,test_held_out,,,,
+18,test_held_out,,,,
+22,test_held_out,,,,
+26,test_held_out,,,,
+50,test_held_out,,,,
+57,test_held_out,,,,
+74,test_held_out,,,,
+76,test_held_out,,,,
+88,test_held_out,,,,
+93,test_held_out,,,,
+135,test_held_out,,,,
+138,test_held_out,,,,
+145,test_held_out,,,,
+150,test_held_out,,,,
+164,test_held_out,,,,
+168,test_held_out,,,,
+191,test_held_out,,,,
+193,test_held_out,,,,
+218,test_held_out,,,,
+244,test_held_out,,,,
+248,test_held_out,,,,
+249,test_held_out,,,,
+252,test_held_out,,,,
+257,test_held_out,,,,
+262,test_held_out,,,,
+273,test_held_out,,,,
+276,test_held_out,,,,
+279,test_held_out,,,,
+290,test_held_out,,,,
+294,test_held_out,,,,
+301,test_held_out,,,,
+302,test_held_out,,,,
+330,test_held_out,,,,
+339,test_held_out,,,,
+344,test_held_out,,,,
+347,test_held_out,,,,
+372,test_held_out,,,,
+399,test_held_out,,,,
+411,test_held_out,,,,
+425,test_held_out,,,,
+431,test_held_out,,,,
+440,test_held_out,,,,
+441,test_held_out,,,,
+459,test_held_out,,,,
+464,test_held_out,,,,
+465,test_held_out,,,,
+479,test_held_out,,,,
+480,test_held_out,,,,
+487,test_held_out,,,,
+491,test_held_out,,,,
+498,test_held_out,,,,
+520,test_held_out,,,,
+538,test_held_out,,,,
+557,test_held_out,,,,
+563,test_held_out,,,,
+583,test_held_out,,,,
+589,test_held_out,,,,
+593,test_held_out,,,,
+600,test_held_out,,,,
+615,test_held_out,,,,
+632,test_held_out,,,,
+642,test_held_out,,,,
+643,test_held_out,,,,
+647,test_held_out,,,,
+677,test_held_out,,,,
+680,test_held_out,,,,
+697,test_held_out,,,,
+700,test_held_out,,,,
+703,test_held_out,,,,
+704,test_held_out,,,,
+712,test_held_out,,,,
+717,test_held_out,,,,
+720,test_held_out,,,,
+763,test_held_out,,,,
+765,test_held_out,,,,
+779,test_held_out,,,,
