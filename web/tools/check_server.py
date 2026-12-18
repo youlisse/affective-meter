@@ -78,7 +78,7 @@ ok("/predict → valence et arousal dans [-1, 1]", st == 200 and all(-1 <= d.get
 st2, b2, _ = upload("/predict", "1.wav", WAV); ok("même son, même prédiction", st2 == 200 and json.loads(b2)["valence"] == d["valence"])
 try:
     import soundfile as sf, numpy as np
-    x, sr = sf.read(io.BytesIO(WAV))
+    x, sr = sf.read(io.BytesIO(WAV), always_2d=True); x = x.mean(1)      # les originaux d'AAD sont stéréo
     def va(sig):
         buf = io.BytesIO(); sf.write(buf, sig, sr, format="WAV", subtype="FLOAT")
         r = json.loads(upload("/predict", "t.wav", buf.getvalue())[1]); return np.array([r["valence"], r["arousal"]])
@@ -111,7 +111,7 @@ st, b, _ = raw("GET", "/models", headers={"Host": f"evil.example:{PORT}"});     
 print("== Formats")
 try:
     import soundfile as sf, numpy as np
-    d0, sr0 = sf.read(io.BytesIO(WAV));
+    d0, sr0 = sf.read(io.BytesIO(WAV), always_2d=True); d0 = d0.mean(1)
     for fmt, name in (("FLAC", "t.flac"), ("OGG", "t.ogg")):
         buf = io.BytesIO(); sf.write(buf, d0, sr0, format=fmt); st, b, _ = upload("/predict", name, buf.getvalue())
         ok(f"{fmt} décodé en mémoire", st == 200, b.decode()[:60] if st != 200 else "")

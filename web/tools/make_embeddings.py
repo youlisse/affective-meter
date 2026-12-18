@@ -4,7 +4,7 @@ Part des sons et des notes humaines de embeddings_viewer/datasets/ (tools/get_da
 
     HF_HUB_OFFLINE=1 ~/.venvs/p8_local/bin/python tools/make_embeddings.py        # ≈ 15 minutes (0,37 s par son)
 """
-import csv, json, pathlib, sys
+import csv, json, pathlib, sys, warnings
 import numpy as np, umap
 from scipy.stats import spearmanr
 
@@ -12,6 +12,7 @@ WEB = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WEB.parent / "affective_prediction"))
 import predict as P
 
+warnings.filterwarnings("ignore", message="n_jobs value")        # UMAP avec graine fixe : avertissement répété 27 fois
 NAME = "affective-meter"
 VIEW = WEB / "embeddings_viewer"
 OUT, DATA = VIEW / "embeddings.json", VIEW / "datasets"
@@ -67,4 +68,4 @@ for ds, pts in sets.items():
         print(f"== {ds:15s} n={len(pts):4d}  Spearman valence {sv:.3f}  arousal {sa:.3f}", flush=True)
 
 OUT.write_text(json.dumps(new, separators=(",", ":")))
-print(f"écrit : {OUT} ({OUT.stat().st_size / 1e6:.1f} Mo)")
+print(f"written: {OUT} ({OUT.stat().st_size / 1e6:.1f} Mo)")
