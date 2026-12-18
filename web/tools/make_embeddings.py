@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Recalcule embeddings_viewer/embeddings.json avec le modèle Affective Meter : V/A prédits et UMAP des 4 jeux.
-La liste des sons et les notes humaines sont reprises de l'ancien fichier (mis de côté sous embeddings_anciens_modeles.json).
+"""Calcule embeddings_viewer/embeddings.json avec le modèle Affective Meter : V/A prédits et UMAP des jeux de référence.
+Part des sons et des notes humaines de embeddings_viewer/datasets/ (tools/get_datasets.py les télécharge).
 
     HF_HUB_OFFLINE=1 ~/.venvs/p8_local/bin/python tools/make_embeddings.py        # ≈ 15 minutes (0,37 s par son)
 """
@@ -14,20 +14,23 @@ import predict as P
 
 NAME = "affective-meter"
 VIEW = WEB / "embeddings_viewer"
-OUT, OLD = VIEW / "embeddings.json", VIEW / "embeddings_anciens_modeles.json"
+OUT, DATA = VIEW / "embeddings.json", VIEW / "datasets"
+CONFIGS = [f"nn{nn}_md{md}" for nn in (5, 15, 30) for md in (0.05, 0.1, 0.3)]
 
-if not OLD.exists():
-    OUT.rename(OLD)
-sets, cfgs = {}, []
-for key, pts in json.loads(OLD.read_text()).items():
-    _, ds, cfg = key.rsplit("__", 2)
-    if ds == "audio_va": continue                              # retiré : sons non libres de droit
-    for p in pts: p["filename"] = "datasets/" + "/".join(p["filename"].split("/")[-3:])     # pas de chemin du serveur dans le fichier publié
-    sets.setdefault(ds, pts)
-    if cfg not in cfgs:
-        cfgs.append(cfg)
 
-# « AAD test » = les 78 sons que CE modèle n'a jamais vus (split_aad.csv) — pas le découpage des anciens modèles
+def point(source, dossier, nom, sound_id, v, a):
+    return {"filename": f"datasets/{dossier}/resampled_48000/{nom}", "sound_id": sound_id, "source": source,
+            "valence_true": round(v, 3), "arousal_true": round(a, 3)}
+
+
+# AAD : notes dans [0, 1] sur Zenodo, ramenées dans [-1, 1] (deux lignes d'en-tête)
+notes = [r for r in csv.reader(open(DATA / "ADD_DataBase" / "ratings.csv", encoding="utf-8-sig", errors="replace")) if r and r[0].isdigit()]
+sets = {"add_all": [point("add_all", "ADD_DataBase", f"{r[0]}.wav", f"ADD_{int(r[0]):03d}", 2 * float(r[3]) - 1, 2 * float(r[2]) - 1) for r in notes]}
+emo = {k: {r[0]: float(r[1]) for r in csv.reader(open(DATA / "EmoSoundscapes" / "Ratings" / f"{k}.csv")) if r and r[0].endswith(".wav")}
+       for k in ("Valence", "Arousal")}
+sets["emosoundscapes"] = [point("emosoundscapes", "EmoSoundscapes", n, n, emo["Valence"][n], emo["Arousal"][n]) for n in sorted(emo["Valence"])]
+
+# « AAD test » = les 78 sons que CE modèle n'a jamais vus (split_aad.csv)
 rows = {f"ADD_{int(r['aad_sound_id']):03d}": r for r in csv.DictReader(open(pathlib.Path(P.ICI) / "split_aad.csv"))}
 for p in sets["add_all"]:                                      # garde-fou : les identifiants désignent bien les mêmes sons
     r = rows[p["sound_id"]]
@@ -42,7 +45,7 @@ done, new = {}, {}
 for ds, pts in sets.items():
     lufs = None                                               # niveau d'origine pour tous les jeux : sur les 78 sons de test, Spearman 0,856 (0,843 une fois ramenés à -23 LUFS ; 2026-12-18)
     for i, p in enumerate(pts):
-        path = VIEW.joinpath("datasets", *p["filename"].split("/")[-3:])
+        path = VIEW / p["filename"]
         p["_path"] = path
         if path not in done:                                   # AAD test est inclus dans AAD full
             va, emb, _ = P.analyser(P.charger(str(path), lufs))
@@ -51,7 +54,7 @@ for ds, pts in sets.items():
             print(f"{ds} {i}/{len(pts)}", flush=True)
     va = np.array([done[p["_path"]][0] for p in pts])
     E = np.array([done[p.pop("_path")][1] for p in pts])
-    for cfg in cfgs:
+    for cfg in CONFIGS:
         nn, md = cfg[2:].split("_md")
         xy = umap.UMAP(n_neighbors=int(nn), min_dist=float(md), metric="cosine", random_state=42).fit_transform(E)
         xy = (xy - xy.min(0)) / (xy.max(0) - xy.min(0))

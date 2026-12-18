@@ -23,7 +23,7 @@ Drop a sound, get its predicted **valence** (unpleasant ↔ pleasant) and **arou
 Nothing to install for the [online page](https://youlisse.github.io/affective-meter/). The steps below give you the **full model** on your Mac,
 for the web page alone (Ableton is not needed) or also for the Max for Live device.
 
-You need a Mac with **Apple silicon**, **Python 3.10+**, about 5 GB of free disk and 3 GB of free memory. For the device only: **Ableton Live 12** with
+You need a Mac with **Apple silicon**, **Python 3.10+**, about 5 GB of free disk (8 GB with the reference sound sets) and 3 GB of free memory. For the device only: **Ableton Live 12** with
 Max for Live. Windows and Intel Macs are not set up.
 
 1. Get the project (**Code → Download ZIP** on this page, or `git clone https://github.com/youlisse/affective-meter.git`) and put the folder where it
@@ -33,6 +33,8 @@ Max for Live. Windows and Intel Macs are not set up.
    - downloads the three LAION-CLAP models and EAT from Hugging Face (about 2.5 GB, 1 GB kept);
    - downloads M2D and M2D-CLAP from NTT's release page (0.65 GB) after you accept NTT's
      [evaluation licence](https://github.com/nttcslab/m2d/blob/master/LICENSE.pdf) (answer `y`);
+   - offers the two **reference sound sets** (optional, answer `y`): downloads them from their authors and places their sounds on the map
+     (about 1 GB and 15 minutes more). You can also run `install.command` again later to add them;
    - builds the Live device `max-for-live/Affective-Meter.amxd`, if Ableton Live is installed.
 
    Wait for `✓ Done`. This repository contains only Affective Meter: no third-party model is stored here.
@@ -72,9 +74,10 @@ The online test page runs a lighter model, one CLAP-based KRR plus the same two 
 
 ## What is not here
 
-- **The audio sets** (AAD, EmoSoundscapes) and `web/embeddings_viewer/embeddings.json` (their predicted points): not published, as their rights are not ours to
-  redistribute (AAD sounds come from the BBC). Without them the page starts empty and you drop your own sounds; with the sets in `web/embeddings_viewer/datasets/`,
-  `web/tools/make_embeddings.py` rebuilds the file.
+- **The reference sound sets**: no audio is stored here or on the online page. `install.command` can download them from their authors:
+  [AAD](https://doi.org/10.5281/zenodo.18922641) (Ridley et al., CC BY-SA 4.0 on Zenodo; the authors claim no copyright on the sounds, which come from the
+  BBC Sound Effects library: non-commercial, personal or research use) and [Emo-Soundscapes](https://www.metacreation.net/projects/emo-soundscapes)
+  (Fan, Thorogood and Pasquier 2017, Creative Commons clips).
 - **The six audio encoders**: they belong to their authors; `install.command` downloads them from their publishers.
 - **The built online page** (`site/`) lives on the `gh-pages` branch.
 - Old models and a few legacy files.
