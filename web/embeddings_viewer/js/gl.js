@@ -81,16 +81,27 @@ void main(){
 
 function compile(gl, type, src) {
   const s = gl.createShader(type);
-  gl.shaderSource(s, src); gl.compileShader(s);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
   if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
   return s;
 }
 
 export class PointGL {
   constructor(canvas) {
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+    const gl = canvas.getContext('webgl2', {
+      antialias: false,
+      alpha: true,
+      premultipliedAlpha: true,
+      powerPreference: 'high-performance'
+    });
     if (!gl) throw new Error('WebGL2 indisponible');
-    this.gl = gl; this.canvas = canvas; this.n = 0; this.dpr = 1; this.w = 1; this.h = 1;
+    this.gl = gl;
+    this.canvas = canvas;
+    this.n = 0;
+    this.dpr = 1;
+    this.w = 1;
+    this.h = 1;
 
     const prog = gl.createProgram();
     gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VS));
@@ -107,29 +118,43 @@ export class PointGL {
     const quad = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
     const mk = (loc, size) => {
       const b = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, b);
-      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
       gl.vertexAttribDivisor(loc, 1);
       return b;
     };
-    this.bPos = mk(1, 2); this.bCol = mk(2, 4); this.bDyn = mk(3, 4); this.bSz = mk(4, 1);
+    this.bPos = mk(1, 2);
+    this.bCol = mk(2, 4);
+    this.bDyn = mk(3, 4);
+    this.bSz = mk(4, 1);
     gl.bindVertexArray(null);
   }
 
   resize(w, h, dpr) {
-    this.w = w; this.h = h; this.dpr = dpr;
-    this.canvas.width = Math.round(w * dpr); this.canvas.height = Math.round(h * dpr);
-    this.canvas.style.width = w + 'px'; this.canvas.style.height = h + 'px';
+    this.w = w;
+    this.h = h;
+    this.dpr = dpr;
+    this.canvas.width = Math.round(w * dpr);
+    this.canvas.height = Math.round(h * dpr);
+    this.canvas.style.width = w + 'px';
+    this.canvas.style.height = h + 'px';
   }
 
   setCount(n) {
     this.n = n;
     const gl = this.gl;
-    for (const [b, size] of [[this.bPos, 2], [this.bCol, 4], [this.bDyn, 4], [this.bSz, 1]]) {
+    for (const [b, size] of [
+      [this.bPos, 2],
+      [this.bCol, 4],
+      [this.bDyn, 4],
+      [this.bSz, 1]
+    ]) {
       gl.bindBuffer(gl.ARRAY_BUFFER, b);
       gl.bufferData(gl.ARRAY_BUFFER, n * size * 4, gl.DYNAMIC_DRAW);
     }
@@ -137,17 +162,22 @@ export class PointGL {
 
   upload(pos, col, dyn, sz) {
     const gl = this.gl;
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.bPos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.bCol); gl.bufferSubData(gl.ARRAY_BUFFER, 0, col);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.bDyn); gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.bSz); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sz);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bPos);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bCol);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, col);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bDyn);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, dyn);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bSz);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, sz);
   }
 
   /* cam = {x, y, scale} ; theme = {dark, glow:[r,g,b]} (0..1) */
   draw(cam, size, theme) {
     const gl = this.gl;
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
     if (!this.n) return;
     gl.useProgram(this.prog);
     gl.enable(gl.BLEND);

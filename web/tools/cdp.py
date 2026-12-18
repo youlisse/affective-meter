@@ -14,6 +14,7 @@ Aucune dépendance au-delà de `websocket-client` (déjà installé) : pas de Pl
 Utilisé par qa.py et check_fx.py, et à la main pour itérer.
 Chrome headless « new » : WebGL2 et Web Audio fonctionnent, autoplay autorisé.
 """
+
 import base64, json, os, shutil, subprocess, tempfile, time, urllib.request
 import websocket
 
@@ -39,11 +40,22 @@ class Chrome:
     def __init__(self, width=1500, height=900, headless=True, port=9333, dpr=1, extra=()):
         self.w, self.h, self.port = width, height, port
         self.tmp = tempfile.mkdtemp(prefix="p8cdp_")
-        args = [find_chrome(), f"--remote-debugging-port={port}", f"--user-data-dir={self.tmp}",
-                f"--window-size={width},{height}", "--no-first-run", "--no-default-browser-check",
-                "--autoplay-policy=no-user-gesture-required", "--disable-background-timer-throttling",
-                "--disable-renderer-backgrounding", "--force-device-scale-factor=%s" % dpr,
-                "--mute-audio", "--enable-unsafe-swiftshader", "--remote-allow-origins=*", *extra]
+        args = [
+            find_chrome(),
+            f"--remote-debugging-port={port}",
+            f"--user-data-dir={self.tmp}",
+            f"--window-size={width},{height}",
+            "--no-first-run",
+            "--no-default-browser-check",
+            "--autoplay-policy=no-user-gesture-required",
+            "--disable-background-timer-throttling",
+            "--disable-renderer-backgrounding",
+            "--force-device-scale-factor=%s" % dpr,
+            "--mute-audio",
+            "--enable-unsafe-swiftshader",
+            "--remote-allow-origins=*",
+            *extra,
+        ]
         if headless:
             args.append("--headless=new")
         self.proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -60,7 +72,8 @@ class Chrome:
         try:
             self.ws = websocket.create_connection(page["webSocketDebuggerUrl"], max_size=None, timeout=60)
         except Exception:
-            self.proc.terminate(); raise
+            self.proc.terminate()
+            raise
         for m in ("Page.enable", "Runtime.enable", "Log.enable"):
             self.send(m)
         self.send("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=dpr, mobile=False)
@@ -85,7 +98,12 @@ class Chrome:
             self.console.append((p.get("type"), txt))
         elif m == "Runtime.exceptionThrown":
             d = p.get("exceptionDetails", {})
-            self.console.append(("exception", (d.get("exception", {}).get("description") or d.get("text", "")) + f" @ line {d.get('lineNumber')}"))
+            self.console.append(
+                (
+                    "exception",
+                    (d.get("exception", {}).get("description") or d.get("text", "")) + f" @ line {d.get('lineNumber')}",
+                )
+            )
         elif m == "Log.entryAdded":
             e = p.get("entry", {})
             if e.get("level") in ("error", "warning"):
@@ -150,12 +168,15 @@ class Chrome:
         self.mouse("mouseMoved", x, y)
 
     def click(self, x, y):
-        self.mouse("mouseMoved", x, y); self.mouse("mousePressed", x, y, "left", 1, 0, 1); self.mouse("mouseReleased", x, y, "left", 0, 0, 1)
+        self.mouse("mouseMoved", x, y)
+        self.mouse("mousePressed", x, y, "left", 1, 0, 1)
+        self.mouse("mouseReleased", x, y, "left", 0, 0, 1)
 
     def drag(self, pts, hold=0.0, mods=0):
         x, y = pts[0]
-        self.mouse("mouseMoved", x, y); self.mouse("mousePressed", x, y, "left", 1, mods, 1)
-        for (x, y) in pts[1:]:
+        self.mouse("mouseMoved", x, y)
+        self.mouse("mousePressed", x, y, "left", 1, mods, 1)
+        for x, y in pts[1:]:
             self.mouse("mouseMoved", x, y, "left", 1, mods)
             if hold:
                 self.pump(hold)
@@ -176,9 +197,13 @@ class Chrome:
 
     def fps(self, seconds=2.0):
         """images/s réellement rendues + pire intervalle (ms) pendant `seconds`"""
-        return self.js("""new Promise(res=>{const t=[];let last=performance.now(),end=last+%d;
+        return self.js(
+            """new Promise(res=>{const t=[];let last=performance.now(),end=last+%d;
           (function f(n){t.push(n-last);last=n;if(n<end)requestAnimationFrame(f);else{
-            const s=t.slice(2).sort((a,b)=>a-b);res({fps:Math.round(1000/(s.reduce((a,b)=>a+b,0)/s.length)),p95:+s[Math.floor(s.length*.95)].toFixed(1),max:+s[s.length-1].toFixed(1),frames:s.length})}})(performance.now())})""" % int(seconds * 1000), await_promise=True)
+            const s=t.slice(2).sort((a,b)=>a-b);res({fps:Math.round(1000/(s.reduce((a,b)=>a+b,0)/s.length)),p95:+s[Math.floor(s.length*.95)].toFixed(1),max:+s[s.length-1].toFixed(1),frames:s.length})}})(performance.now())})"""
+            % int(seconds * 1000),
+            await_promise=True,
+        )
 
     def close(self):
         try:

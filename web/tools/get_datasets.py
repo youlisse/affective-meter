@@ -2,6 +2,7 @@
 """Télécharge les deux jeux de sons de référence CHEZ LEURS AUTEURS dans embeddings_viewer/datasets/ (rien n'est redistribué ici).
 AAD : https://doi.org/10.5281/zenodo.18922641 · Emo-Soundscapes : https://www.metacreation.net/projects/emo-soundscapes
 Les sons gardent leur format d'origine (le dossier s'appelle resampled_48000 pour la page ; predict.py rééchantillonne lui-même)."""
+
 import csv, hashlib, pathlib, subprocess, sys, zipfile
 
 WEB = pathlib.Path(__file__).resolve().parent.parent
@@ -9,7 +10,7 @@ DATA = WEB / "embeddings_viewer" / "datasets"
 DL = DATA / ".downloads"
 AAD_URL = "https://zenodo.org/api/records/18922642/files/AAD%20Sounds.zip/content"
 AAD_MD5 = "f8e07a2f3596c58e561a5caeb87a2d41"
-AAD_NOTES = "https://zenodo.org/api/records/18922642/files/AAD%20Full%20Dataset%20rev1.csv/content"   # split_aad.csv n'a pas les notes des 78 sons de test
+AAD_NOTES = "https://zenodo.org/api/records/18922642/files/AAD%20Full%20Dataset%20rev1.csv/content"  # split_aad.csv n'a pas les notes des 78 sons de test
 EMO_URL = "https://drive.usercontent.google.com/download?id=1cfMgMssDc-ytedcITvM18nzWcBLeoZFz&export=download&confirm=t"
 RATINGS = "Emo-Soundscapes/Emo-Soundscapes-Ratings/"
 
@@ -24,7 +25,7 @@ def archive(name, url, page):
         if subprocess.run(["curl", "-L", "--fail", "--progress-bar", "-C", "-", "-o", str(part), url]).returncode:
             sys.exit(f"Download failed. Run this again, or get {name} from {page} and put it in {DL}")
         part.rename(z)
-    if not zipfile.is_zipfile(z):                              # Google Drive répond parfois une page « quota dépassé »
+    if not zipfile.is_zipfile(z):  # Google Drive répond parfois une page « quota dépassé »
         z.unlink()
         sys.exit(f"{name} is not a zip (the host refused the download). Get it from {page} and put it in {DL}")
     return z
@@ -38,7 +39,9 @@ def extraire(zf, names, dossier):
 
 
 def wavs(zf):
-    return {n.rsplit("/", 1)[-1]: n for n in zf.namelist() if n.lower().endswith(".wav") and not n.startswith("__MACOSX")}
+    return {
+        n.rsplit("/", 1)[-1]: n for n in zf.namelist() if n.lower().endswith(".wav") and not n.startswith("__MACOSX")
+    }
 
 
 def aad():
@@ -72,7 +75,9 @@ def emo():
     with zipfile.ZipFile(z) as zf:
         extraire(zf, [RATINGS + "Valence.csv", RATINGS + "Arousal.csv", "Emo-Soundscapes/Readme.txt"], notes)
         membres = wavs(zf)
-        extraire(zf, [membres[n] for n in liste() if not (out / n).exists()], out)     # seuls les sons notés ; rien d'écrasé
+        extraire(
+            zf, [membres[n] for n in liste() if not (out / n).exists()], out
+        )  # seuls les sons notés ; rien d'écrasé
     z.unlink()
 
 
