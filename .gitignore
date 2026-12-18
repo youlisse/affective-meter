@@ -15,6 +15,13 @@ __pycache__/
 /web/embeddings_viewer/embeddings.json
 /web/qa_out/
 
+# Old light model of the online test page and its build tools: kept locally, not published
+/web/tools/export_onnx.py
+/web/tools/make_site.py
+/web/site_lib/
+/affective_prediction/krr_clap.npz
+/affective_prediction/infos_apprentissage.json
+
 # The Max patches are not distributed: the whole folder stays local
 /max/
 

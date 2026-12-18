@@ -93,13 +93,13 @@ tsk.interval = 120;
 tsk.repeat();
 """
 
-NODE_JS = """// P8 Explore - lance le serveur Affective-CLAP si le port ne repond pas ; l'arrete quand le device se ferme
+NODE_JS = """// Affective Meter - lance le serveur local si le port ne repond pas ; l'arrete quand le device se ferme
 const Max = require('max-api');
 const { spawn } = require('child_process');
 const net = require('net'), path = require('path'), fs = require('fs'), os = require('os');
 
 const ROOT = '__ROOT__';                       // dossier p8_local
-const PORT = 8010, MODEL = 'V3_G4fix_P2prime_E2anc_anchor';
+const PORT = 8010;
 const PY = path.join(os.homedir(), '.venvs', 'p8_local', 'bin', 'python');
 const LOG = path.join(os.homedir(), 'Library', 'Logs', 'p8_explore_server.log');
 let child = null;
@@ -127,7 +127,7 @@ function start() {
     const env = Object.assign({}, process.env);
     if (fs.existsSync(path.join(os.homedir(), '.cache', 'huggingface', 'hub', 'models--laion--clap-htsat-unfused'))) env.HF_HUB_OFFLINE = '1';
     const log = fs.openSync(LOG, 'a');
-    child = spawn(PY, ['server_local.py', '--model', MODEL, '--port', String(PORT), '--host', '127.0.0.1'],
+    child = spawn(PY, ['server_local.py', '--port', String(PORT), '--host', '127.0.0.1'],
                   { cwd: path.join(ROOT, 'clem_app'), env: env, stdio: ['ignore', log, log] });
     child.on('error', (e) => { Max.post('P8 server error: ' + e.message); Max.outlet('state', 'error'); child = null; });
     child.on('exit', (code) => { Max.post('P8 server exited (' + code + ')'); Max.outlet('state', 'stopped'); child = null; });

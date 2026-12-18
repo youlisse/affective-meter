@@ -243,10 +243,9 @@ def bank_file():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", help="ignoré : il n'y a qu'un modèle (le device Max for Live passe encore cette option)")
     parser.add_argument("--port",  type=int, default=8010)
     parser.add_argument("--host",  default="127.0.0.1")
-    args = parser.parse_args()
+    args, _ = parser.parse_known_args()      # les devices générés avant le 2026-12-18 passent encore --model
     if args.host in ("127.0.0.1", "localhost"):
         ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
     # Le serveur partage la machine avec Live : une inférence CLAP par son (des centaines pour un gros dossier), sur tous les cœurs et à pleine
